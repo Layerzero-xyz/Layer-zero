@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
-import logoImage from "@assets/image_1768337459195.png";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -35,7 +34,9 @@ function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <img src={logoImage} alt="Layer Zero" className="h-5 md:h-6" data-testid="img-logo" />
+          <span className="text-sm font-medium tracking-tight text-foreground" data-testid="text-logo">
+            Layer Zero
+          </span>
           <nav className="hidden md:flex items-center gap-8">
             <a href="#why" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-why">Why We Exist</a>
             <a href="#who" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-who">Who We Work With</a>
@@ -262,7 +263,9 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
           <div>
-            <img src={logoImage} alt="Layer Zero" className="h-5 md:h-6 mb-4" data-testid="img-footer-logo" />
+            <span className="text-sm font-medium text-foreground block mb-4" data-testid="text-footer-logo">
+              Layer Zero
+            </span>
             <span className="text-xs text-muted-foreground" data-testid="text-copyright">
               {currentYear} Layer Zero. All rights reserved.
             </span>
