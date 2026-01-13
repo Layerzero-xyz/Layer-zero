@@ -33,10 +33,7 @@ function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <span className="text-sm font-medium tracking-tight text-foreground" data-testid="text-logo">
-            Layer Zero
-          </span>
+        <div className="flex items-center justify-end h-16 md:h-20">
           <nav className="hidden md:flex items-center gap-8">
             <a href="#why" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-why">Why We Exist</a>
             <a href="#who" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-who">Who We Work With</a>
