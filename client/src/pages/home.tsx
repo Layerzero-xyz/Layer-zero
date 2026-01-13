@@ -38,9 +38,9 @@ function Header() {
             Layer Zero
           </span>
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#about" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-about">About</a>
-            <a href="#services" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-services">Services</a>
-            <a href="#geography" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-geography">Geography</a>
+            <a href="#why" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-why">Why We Exist</a>
+            <a href="#who" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-who">Who We Work With</a>
+            <a href="#what" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-what">What We Do</a>
           </nav>
         </div>
       </div>
@@ -55,10 +55,10 @@ function Hero() {
         <FadeInSection>
           <div className="max-w-4xl">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light leading-[1.1] tracking-tight text-foreground" data-testid="text-hero-headline">
-              Building the foundational layer for digital systems.
+              Building credible pathways for emerging technologies in Pakistan
             </h1>
-            <p className="mt-8 md:mt-12 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed" data-testid="text-hero-subtext">
-              Layer Zero works with governments, institutions, and ecosystems to design regulatory, technical, and economic foundations for emerging technologies.
+            <p className="mt-8 md:mt-12 text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed" data-testid="text-hero-subtext">
+              Layer Zero is a Pakistan-based firm that supports the responsible entry, regulation, and development of emerging technology sectors. We work with market participants, regulators, and institutions to align innovation with regulatory clarity, ecosystem readiness, and long-term public value.
             </p>
           </div>
         </FadeInSection>
@@ -67,34 +67,117 @@ function Hero() {
   );
 }
 
-function Pillars() {
-  const pillars = [
+function WhyWeExist() {
+  const problems = [
+    "Exchanges struggle to localise responsibly.",
+    "Regulators face capacity and communication gaps.",
+    "Institutions lack sector-specific expertise.",
+    "Ecosystems grow without structure."
+  ];
+
+  return (
+    <section id="why" className="py-24 md:py-32 lg:py-40" data-testid="section-why">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+        <FadeInSection>
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8" data-testid="text-why-label">
+            Why Layer Zero Exists
+          </h2>
+        </FadeInSection>
+        <div className="max-w-4xl">
+          <FadeInSection delay={0.1}>
+            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-relaxed text-foreground mb-12" data-testid="text-why-intro">
+              Emerging technology markets fail when participants, regulators, and institutions move in isolation.
+            </p>
+          </FadeInSection>
+          <div className="space-y-4 mb-12">
+            {problems.map((problem, index) => (
+              <FadeInSection key={problem} delay={0.15 + index * 0.05}>
+                <p className="text-base md:text-lg text-muted-foreground" data-testid={`problem-${index}`}>
+                  {problem}
+                </p>
+              </FadeInSection>
+            ))}
+          </div>
+          <FadeInSection delay={0.4}>
+            <p className="text-base md:text-lg text-foreground leading-relaxed" data-testid="text-why-conclusion">
+              Layer Zero exists to close these gaps by working across the full system, enabling emerging technologies to develop within credible, well-governed, and locally grounded frameworks.
+            </p>
+          </FadeInSection>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhoWeWorkWith() {
+  const audiences = [
     {
-      title: "Ecosystems",
-      description: "Supporting responsible ecosystem growth and coordination"
+      title: "Market Participants and Exchanges",
+      description: "We support international and domestic technology platforms, including cryptocurrency exchanges, seeking to establish a compliant and sustainable presence in Pakistan.",
+      services: [
+        "Market entry strategy and local positioning",
+        "Regulatory navigation and coordination",
+        "Ecosystem and community development",
+        "Strategic partnerships with local stakeholders",
+        "Public sector engagement and alignment"
+      ],
+      closing: "We help firms move beyond transactional entry toward long-term participation in Pakistan's technology ecosystem."
     },
     {
-      title: "Policy & Regulation",
-      description: "Designing credible, future-ready regulatory frameworks"
+      title: "Regulatory and Public Institutions",
+      description: "We work with regulators and public sector bodies involved in the oversight of emerging technologies.",
+      services: [
+        "Regulatory communication and public engagement strategies",
+        "Sector-specific policy articulation",
+        "Stakeholder coordination and consultation frameworks",
+        "Institutional capacity-building and knowledge transfer",
+        "Alignment with international standards and best practices"
+      ],
+      closing: "Our role is to support clarity, credibility, and confidence in regulatory approaches as new sectors emerge."
     },
     {
-      title: "Infrastructure",
-      description: "Foundational digital and institutional architecture"
+      title: "Legal, Advisory, and Professional Firms",
+      description: "We work alongside law firms, advisors, and professional service providers seeking to build deeper capability in emerging technology sectors.",
+      services: [
+        "Technical and sectoral capacity-building",
+        "Regulatory and market briefings",
+        "Framework development and applied knowledge transfer",
+        "Joint support for complex market-entry or policy matters"
+      ],
+      closing: "Layer Zero acts as a bridge between legal, technical, and regulatory domains."
     }
   ];
 
   return (
-    <section className="py-24 md:py-32 lg:py-40" data-testid="section-pillars">
+    <section id="who" className="py-24 md:py-32 lg:py-40" data-testid="section-who">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 lg:gap-16">
-          {pillars.map((pillar, index) => (
-            <FadeInSection key={pillar.title} delay={index * 0.1}>
-              <div className="space-y-4" data-testid={`pillar-${index}`}>
-                <h3 className="text-lg md:text-xl font-medium text-foreground tracking-tight">
-                  {pillar.title}
+        <FadeInSection>
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-16" data-testid="text-who-label">
+            Who We Work With
+          </h2>
+        </FadeInSection>
+        <div className="space-y-20 md:space-y-24">
+          {audiences.map((audience, index) => (
+            <FadeInSection key={audience.title} delay={index * 0.1}>
+              <div className="max-w-3xl" data-testid={`audience-${index}`}>
+                <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4 tracking-tight">
+                  {audience.title}
                 </h3>
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  {pillar.description}
+                <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
+                  {audience.description}
+                </p>
+                <div className="mb-8">
+                  <p className="text-sm text-muted-foreground mb-4">Our work includes:</p>
+                  <ul className="space-y-2">
+                    {audience.services.map((service, serviceIndex) => (
+                      <li key={serviceIndex} className="text-sm md:text-base text-foreground pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-1 before:h-1 before:bg-muted-foreground before:rounded-full">
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="text-sm md:text-base text-muted-foreground italic">
+                  {audience.closing}
                 </p>
               </div>
             </FadeInSection>
@@ -105,17 +188,67 @@ function Pillars() {
   );
 }
 
-function About() {
+function WhatWeDo() {
+  const services = [
+    {
+      title: "Market Entry and Localisation",
+      description: "Supporting compliant entry and sustainable local engagement for emerging technology firms."
+    },
+    {
+      title: "Regulatory and Policy Support",
+      description: "Assisting in the design, interpretation, and communication of regulatory and policy frameworks."
+    },
+    {
+      title: "Ecosystem and Sector Development",
+      description: "Enabling structured ecosystem growth through coordination between public and private stakeholders."
+    },
+    {
+      title: "Institutional Capacity-Building",
+      description: "Strengthening institutional understanding and readiness across regulators, legal professionals, and ecosystem actors."
+    }
+  ];
+
   return (
-    <section id="about" className="py-24 md:py-32 lg:py-40" data-testid="section-about">
+    <section id="what" className="py-24 md:py-32 lg:py-40" data-testid="section-what">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <FadeInSection>
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-12" data-testid="text-about-label">
-              About
+          <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-16" data-testid="text-what-label">
+            What We Do
+          </h2>
+        </FadeInSection>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+          {services.map((service, index) => (
+            <FadeInSection key={service.title} delay={index * 0.08}>
+              <div data-testid={`service-${index}`}>
+                <h3 className="text-lg md:text-xl font-medium text-foreground mb-3 tracking-tight">
+                  {service.title}
+                </h3>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            </FadeInSection>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FocusAndScope() {
+  return (
+    <section className="py-24 md:py-32 lg:py-40" data-testid="section-focus">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+        <FadeInSection>
+          <div className="max-w-3xl">
+            <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8" data-testid="text-focus-label">
+              Focus and Scope
             </h2>
-            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-relaxed text-foreground" data-testid="text-about-content">
-              Layer Zero is a platform for system-level design. We operate at the intersection of technology, policy, and public infrastructure, helping emerging markets build credible, long-term foundations for innovation.
+            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-relaxed text-foreground mb-6" data-testid="text-focus-primary">
+              Layer Zero's current focus is Pakistan.
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed" data-testid="text-focus-secondary">
+              Our work is designed to be locally grounded, institutionally credible, and informed by global regulatory and market experience.
             </p>
           </div>
         </FadeInSection>
@@ -124,50 +257,17 @@ function About() {
   );
 }
 
-function Services() {
-  const services = [
-    "Ecosystem design and coordination",
-    "Regulatory and policy frameworks",
-    "Institutional capacity-building",
-    "Public-private infrastructure models",
-    "Strategic advisory on frontier technologies"
-  ];
-
+function ClosingSection() {
   return (
-    <section id="services" className="py-24 md:py-32 lg:py-40" data-testid="section-services">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-        <div className="max-w-3xl">
-          <FadeInSection>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-12" data-testid="text-services-label">
-              What We Do
-            </h2>
-          </FadeInSection>
-          <ul className="space-y-6">
-            {services.map((service, index) => (
-              <FadeInSection key={service} delay={index * 0.08}>
-                <li className="text-lg md:text-xl lg:text-2xl font-light text-foreground leading-relaxed" data-testid={`service-${index}`}>
-                  {service}
-                </li>
-              </FadeInSection>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Geography() {
-  return (
-    <section id="geography" className="py-24 md:py-32 lg:py-40" data-testid="section-geography">
+    <section className="py-24 md:py-32 lg:py-40 border-t border-border" data-testid="section-closing">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <FadeInSection>
-          <div className="max-w-3xl">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-12" data-testid="text-geography-label">
-              Geography
-            </h2>
-            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed text-foreground" data-testid="text-geography-content">
-              Starting with Pakistan. Built for global relevance.
+          <div className="max-w-4xl">
+            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed text-foreground mb-8" data-testid="text-closing-primary">
+              Layer Zero operates where markets, regulation, and institutions meet.
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed" data-testid="text-closing-secondary">
+              Our role is not to promote technology for its own sake, but to ensure that innovation in Pakistan develops within frameworks that are credible, governable, and aligned with long-term economic and public interest.
             </p>
           </div>
         </FadeInSection>
@@ -201,10 +301,11 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Pillars />
-        <About />
-        <Services />
-        <Geography />
+        <WhyWeExist />
+        <WhoWeWorkWith />
+        <WhatWeDo />
+        <FocusAndScope />
+        <ClosingSection />
       </main>
       <Footer />
     </div>
