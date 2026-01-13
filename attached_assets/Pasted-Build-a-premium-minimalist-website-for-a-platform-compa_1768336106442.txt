@@ -1,0 +1,116 @@
+Build a premium, minimalist website for a platform company called Layer Zero.
+
+Context
+Layer Zero is a platform focused on ecosystem growth, regulation, policy design, and sector-building for Web3, digital assets, AI, and emerging technologies.
+It works with governments, regulators, institutions, and ecosystem builders, starting with Pakistan and scaling globally.
+
+This is not a consulting website.
+It should feel like Apple, OpenAI, Stripe, and government-grade infrastructure combined.
+
+⸻
+
+Brand & Visual Identity
+	•	Design philosophy: Apple-level minimalism
+	•	Tone: calm, authoritative, confident, understated
+	•	No buzzwords, no crypto hype, no gradients, no neon
+	•	Lots of white space
+	•	Precise typography
+	•	Subtle motion only
+
+Colors
+	•	Primary: off-white / soft ivory background
+	•	Text: near-black (not pure black)
+	•	Accent: muted graphite or soft steel gray
+	•	Optional very subtle cool blue for emphasis only
+
+Typography
+	•	Use Inter, SF Pro–style, or Neue Haas Grotesk–like system fonts
+	•	Large, elegant headings
+	•	Small, precise body text
+	•	Strong typographic hierarchy
+
+⸻
+
+Site Structure
+
+Homepage
+
+Hero section:
+	•	Large, quiet headline:
+“Building the foundational layer for digital systems.”
+	•	Sub-text:
+“Layer Zero works with governments, institutions, and ecosystems to design regulatory, technical, and economic foundations for emerging technologies.”
+	•	No buttons in the hero. Let it breathe.
+
+Below hero:
+Three minimal columns:
+	•	Ecosystems
+Supporting responsible ecosystem growth and coordination
+	•	Policy & Regulation
+Designing credible, future-ready regulatory frameworks
+	•	Infrastructure
+Foundational digital and institutional architecture
+
+No icons. Text only.
+
+⸻
+
+About
+
+Short, serious, institutional copy:
+“Layer Zero is a platform for system-level design.
+We operate at the intersection of technology, policy, and public infrastructure, helping emerging markets build credible, long-term foundations for innovation.”
+
+⸻
+
+What We Do
+
+Minimal list, no sales language:
+	•	Ecosystem design and coordination
+	•	Regulatory and policy frameworks
+	•	Institutional capacity-building
+	•	Public-private infrastructure models
+	•	Strategic advisory on frontier technologies
+
+⸻
+
+Geography
+
+Single calm section:
+“Starting with Pakistan. Built for global relevance.”
+
+⸻
+
+Footer
+
+Very clean:
+	•	Layer Zero
+	•	No social media icons unless necessary
+	•	Small copyright text
+	•	No flashy links
+
+⸻
+
+Technical Requirements
+	•	Use Next.js or React with clean component structure
+	•	Fully responsive
+	•	Fast load time
+	•	Subtle fade-in animations on scroll
+	•	No heavy libraries
+	•	SEO-friendly but minimal
+
+⸻
+
+Important Constraints
+	•	Do not make it look like a crypto startup
+	•	Do not use buzzwords like “revolutionary”, “disrupt”, “next-gen”
+	•	Do not over-explain
+	•	Avoid loud CTAs
+	•	The site should feel quiet, confident, and inevitable
+
+⸻
+
+Goal
+When someone senior (PMO, regulator, diplomat, or institutional partner) opens this site, it should feel:
+
+“This is serious. This is long-term. This is foundational.”
