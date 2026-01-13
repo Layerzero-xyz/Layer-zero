@@ -235,27 +235,6 @@ function WhatWeDo() {
   );
 }
 
-function FocusAndScope() {
-  return (
-    <section className="py-24 md:py-32 lg:py-40" data-testid="section-focus">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-        <FadeInSection>
-          <div className="max-w-3xl">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8" data-testid="text-focus-label">
-              Focus and Scope
-            </h2>
-            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-relaxed text-foreground mb-6" data-testid="text-focus-primary">
-              Layer Zero's current focus is Pakistan.
-            </p>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed" data-testid="text-focus-secondary">
-              Our work is designed to be locally grounded, institutionally credible, and informed by global regulatory and market experience.
-            </p>
-          </div>
-        </FadeInSection>
-      </div>
-    </section>
-  );
-}
 
 function ClosingSection() {
   return (
@@ -282,13 +261,32 @@ function Footer() {
   return (
     <footer className="py-16 md:py-24 border-t border-border" data-testid="section-footer">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <span className="text-sm font-medium text-foreground" data-testid="text-footer-logo">
-            Layer Zero
-          </span>
-          <span className="text-xs text-muted-foreground" data-testid="text-copyright">
-            {currentYear} Layer Zero. All rights reserved.
-          </span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+          <div>
+            <span className="text-sm font-medium text-foreground block mb-4" data-testid="text-footer-logo">
+              Layer Zero
+            </span>
+            <span className="text-xs text-muted-foreground" data-testid="text-copyright">
+              {currentYear} Layer Zero. All rights reserved.
+            </span>
+          </div>
+          <div>
+            <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground block mb-3">Address</span>
+            <p className="text-sm text-foreground leading-relaxed" data-testid="text-address">
+              35, Defence Raya Commercial,<br />
+              DHA Phase 6, Lahore
+            </p>
+          </div>
+          <div>
+            <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground block mb-3">Contact</span>
+            <a 
+              href="mailto:contact@layer-zero.xyz" 
+              className="text-sm text-foreground hover:text-muted-foreground transition-colors"
+              data-testid="link-email"
+            >
+              contact@layer-zero.xyz
+            </a>
+          </div>
         </div>
       </div>
     </footer>
@@ -304,7 +302,6 @@ export default function Home() {
         <WhyWeExist />
         <WhoWeWorkWith />
         <WhatWeDo />
-        <FocusAndScope />
         <ClosingSection />
       </main>
       <Footer />
