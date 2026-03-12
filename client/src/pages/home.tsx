@@ -30,274 +30,94 @@ function FadeInSection({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
-function HeroWaves() {
+function WarmLightBand({ variant = "wide", flip = false }: { variant?: "wide" | "narrow" | "hero"; flip?: boolean }) {
+  if (variant === "hero") {
+    return (
+      <div className="w-full py-4" data-testid="visual-light-hero">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" className="w-full h-[100px] md:h-[160px] lg:h-[200px]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroLightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="hsl(20 10% 7%)" stopOpacity="1" />
+              <stop offset="15%" stopColor="hsl(17 82% 53%)" stopOpacity="0.15" />
+              <stop offset="35%" stopColor="hsl(17 82% 53%)" stopOpacity="0.4" />
+              <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.5" />
+              <stop offset="65%" stopColor="hsl(25 70% 45%)" stopOpacity="0.35" />
+              <stop offset="85%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="hsl(20 10% 7%)" stopOpacity="1" />
+            </linearGradient>
+            <radialGradient id="heroGlow" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0.6" />
+              <stop offset="40%" stopColor="hsl(17 82% 53%)" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+            </radialGradient>
+            <filter id="heroSoftBlur">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
+            </filter>
+            <filter id="heroEdgeBlur">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
+            </filter>
+          </defs>
+          <rect x="0" y="60" width="1440" height="80" fill="url(#heroLightGrad)" filter="url(#heroSoftBlur)" />
+          <ellipse cx="720" cy="100" rx="500" ry="60" fill="url(#heroGlow)" filter="url(#heroSoftBlur)" />
+          <path d="M0,100 C200,70 400,110 720,80 C1040,50 1240,90 1440,100" stroke="hsl(17 82% 53%)" strokeOpacity="0.5" strokeWidth="2" fill="none" filter="url(#heroEdgeBlur)" />
+          <path d="M0,105 C300,85 500,120 720,90 C940,60 1140,95 1440,105" stroke="hsl(25 70% 50%)" strokeOpacity="0.25" strokeWidth="1.5" fill="none" filter="url(#heroEdgeBlur)" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (variant === "narrow") {
+    return (
+      <div className="w-full py-2" data-testid="visual-light-narrow">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className={`w-full h-[40px] md:h-[60px] ${flip ? "rotate-180" : ""}`} xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id={`narrowGrad${flip ? "F" : ""}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+              <stop offset="20%" stopColor="hsl(17 82% 53%)" stopOpacity="0.08" />
+              <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.2" />
+              <stop offset="80%" stopColor="hsl(17 82% 53%)" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+            </linearGradient>
+            <filter id={`narrowBlur${flip ? "F" : ""}`}>
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
+            </filter>
+          </defs>
+          <path d={`M0,50 C240,30 480,60 720,35 C960,10 1200,45 1440,40`} stroke="hsl(17 82% 53%)" strokeOpacity="0.3" strokeWidth="1.5" fill="none" filter={`url(#narrowBlur${flip ? "F" : ""})`} />
+          <rect x="0" y="35" width="1440" height="12" fill={`url(#narrowGrad${flip ? "F" : ""})`} filter={`url(#narrowBlur${flip ? "F" : ""})`} />
+        </svg>
+      </div>
+    );
+  }
+
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <svg
-        className="absolute bottom-0 left-0 w-full h-[60%] md:h-[70%]"
-        viewBox="0 0 1440 600"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+    <div className="w-full py-3" data-testid="visual-light-wide">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={`w-full h-[60px] md:h-[90px] lg:h-[120px] ${flip ? "rotate-180" : ""}`} xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={`wideGrad${flip ? "F" : ""}`} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-            <stop offset="30%" stopColor="hsl(17 82% 53%)" stopOpacity="0.06" />
-            <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
-            <stop offset="70%" stopColor="hsl(17 82% 53%)" stopOpacity="0.06" />
+            <stop offset="20%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
+            <stop offset="45%" stopColor="hsl(17 82% 53%)" stopOpacity="0.3" />
+            <stop offset="55%" stopColor="hsl(25 70% 50%)" stopOpacity="0.25" />
+            <stop offset="80%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
             <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-            <stop offset="20%" stopColor="hsl(17 82% 53%)" stopOpacity="0.04" />
-            <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.08" />
-            <stop offset="80%" stopColor="hsl(17 82% 53%)" stopOpacity="0.04" />
+          <radialGradient id={`wideGlow${flip ? "F" : ""}`} cx="50%" cy="50%" r="40%">
+            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0.35" />
             <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="waveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-            <stop offset="40%" stopColor="hsl(17 82% 53%)" stopOpacity="0.03" />
-            <stop offset="60%" stopColor="hsl(17 82% 53%)" stopOpacity="0.06" />
-            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-          </linearGradient>
-          <filter id="waveBlur">
+          </radialGradient>
+          <filter id={`wideBlur${flip ? "F" : ""}`}>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
+          </filter>
+          <filter id={`wideEdge${flip ? "F" : ""}`}>
             <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
           </filter>
         </defs>
-        <g style={{ animation: "wave-flow 8s ease-in-out infinite" }}>
-          <path
-            d="M0,350 C120,280 240,320 360,300 C480,280 600,240 720,260 C840,280 960,340 1080,310 C1200,280 1320,250 1440,280 L1440,600 L0,600 Z"
-            fill="url(#waveGrad1)"
-            filter="url(#waveBlur)"
-          />
-        </g>
-        <g style={{ animation: "wave-flow-alt 10s ease-in-out infinite" }}>
-          <path
-            d="M0,380 C180,340 300,400 480,370 C660,340 780,300 960,330 C1140,360 1260,400 1440,360 L1440,600 L0,600 Z"
-            fill="url(#waveGrad2)"
-            filter="url(#waveBlur)"
-          />
-        </g>
-        <g style={{ animation: "wave-flow 12s ease-in-out infinite" }}>
-          <path
-            d="M0,420 C200,400 400,440 600,410 C800,380 1000,420 1200,400 C1300,390 1380,410 1440,400 L1440,600 L0,600 Z"
-            fill="url(#waveGrad3)"
-          />
-        </g>
+        <rect x="100" y="40" width="1240" height="40" fill={`url(#wideGrad${flip ? "F" : ""})`} filter={`url(#wideBlur${flip ? "F" : ""})`} />
+        <ellipse cx="720" cy="60" rx="400" ry="35" fill={`url(#wideGlow${flip ? "F" : ""})`} filter={`url(#wideBlur${flip ? "F" : ""})`} />
+        <path d={`M0,60 C200,40 500,75 720,50 C940,25 1240,55 1440,60`} stroke="hsl(17 82% 53%)" strokeOpacity="0.35" strokeWidth="1.5" fill="none" filter={`url(#wideEdge${flip ? "F" : ""})`} />
       </svg>
     </div>
   );
-}
-
-function HeroGeometric() {
-  return (
-    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px] md:w-[550px] md:h-[550px] pointer-events-none opacity-[0.15] md:opacity-[0.2]" aria-hidden="true">
-      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-        <defs>
-          <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
-          </linearGradient>
-        </defs>
-        <circle cx="250" cy="250" r="200" fill="none" stroke="url(#arcGrad)" strokeWidth="0.5" style={{ animation: "spin-slow 60s linear infinite" }} />
-        <circle cx="250" cy="250" r="160" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.15" strokeWidth="0.5" strokeDasharray="8 16" style={{ animation: "spin-slow-reverse 45s linear infinite" }} />
-        <circle cx="250" cy="250" r="120" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.2" strokeWidth="0.5" />
-        <circle cx="250" cy="250" r="80" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.1" strokeWidth="0.5" strokeDasharray="4 12" style={{ animation: "spin-slow 30s linear infinite" }} />
-
-        <path d="M250,50 L250,80" stroke="hsl(17 82% 53%)" strokeOpacity="0.3" strokeWidth="1" />
-        <path d="M250,420 L250,450" stroke="hsl(17 82% 53%)" strokeOpacity="0.3" strokeWidth="1" />
-        <path d="M50,250 L80,250" stroke="hsl(17 82% 53%)" strokeOpacity="0.3" strokeWidth="1" />
-        <path d="M420,250 L450,250" stroke="hsl(17 82% 53%)" strokeOpacity="0.3" strokeWidth="1" />
-
-        <circle cx="250" cy="50" r="3" fill="hsl(17 82% 53%)" fillOpacity="0.4" style={{ animation: "node-pulse 3s ease-in-out infinite" }} />
-        <circle cx="450" cy="250" r="3" fill="hsl(17 82% 53%)" fillOpacity="0.4" style={{ animation: "node-pulse 3s ease-in-out infinite 1s" }} />
-        <circle cx="250" cy="450" r="3" fill="hsl(17 82% 53%)" fillOpacity="0.4" style={{ animation: "node-pulse 3s ease-in-out infinite 2s" }} />
-        <circle cx="50" cy="250" r="3" fill="hsl(17 82% 53%)" fillOpacity="0.3" style={{ animation: "node-pulse 3s ease-in-out infinite 0.5s" }} />
-
-        <path d="M110,110 L160,160" stroke="hsl(17 82% 53%)" strokeOpacity="0.15" strokeWidth="0.5" />
-        <path d="M340,160 L390,110" stroke="hsl(17 82% 53%)" strokeOpacity="0.15" strokeWidth="0.5" />
-        <path d="M160,340 L110,390" stroke="hsl(17 82% 53%)" strokeOpacity="0.15" strokeWidth="0.5" />
-        <path d="M340,340 L390,390" stroke="hsl(17 82% 53%)" strokeOpacity="0.15" strokeWidth="0.5" />
-
-        <circle cx="250" cy="250" r="4" fill="hsl(17 82% 53%)" fillOpacity="0.5" />
-        <circle cx="250" cy="250" r="8" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.2" strokeWidth="0.5" />
-      </svg>
-    </div>
-  );
-}
-
-function NetworkGraphic() {
-  const nodes = [
-    { cx: 80, cy: 60, r: 5, label: "Markets", delay: 0 },
-    { cx: 220, cy: 40, r: 6, label: "Regulators", delay: 0.5 },
-    { cx: 350, cy: 70, r: 5, label: "Institutions", delay: 1 },
-    { cx: 150, cy: 150, r: 7, label: "Policy", delay: 1.5 },
-    { cx: 280, cy: 160, r: 6, label: "Ecosystem", delay: 0.8 },
-    { cx: 60, cy: 200, r: 4, delay: 0.3 },
-    { cx: 380, cy: 180, r: 4, delay: 1.2 },
-    { cx: 200, cy: 240, r: 5, delay: 0.6 },
-    { cx: 320, cy: 250, r: 4, delay: 1.8 },
-    { cx: 120, cy: 280, r: 3, delay: 0.9 },
-  ];
-
-  const connections = [
-    [0, 1], [1, 2], [0, 3], [1, 4], [2, 4],
-    [3, 4], [5, 0], [5, 3], [6, 2], [6, 4],
-    [3, 7], [4, 7], [7, 8], [4, 8], [5, 9],
-    [3, 9], [7, 9],
-  ];
-
-  return (
-    <div className="absolute right-0 top-0 w-full h-full pointer-events-none overflow-hidden" aria-hidden="true">
-      <svg
-        viewBox="0 0 440 320"
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-[300px] h-[220px] md:w-[440px] md:h-[320px] opacity-30 md:opacity-40"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <filter id="nodeGlow">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
-          </filter>
-          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0.3" />
-            <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0.05" />
-          </linearGradient>
-        </defs>
-
-        {connections.map(([from, to], i) => (
-          <line
-            key={`conn-${i}`}
-            x1={nodes[from].cx}
-            y1={nodes[from].cy}
-            x2={nodes[to].cx}
-            y2={nodes[to].cy}
-            stroke="hsl(17 82% 53%)"
-            strokeOpacity="0.15"
-            strokeWidth="0.8"
-            strokeDasharray="3 6"
-            style={{ animation: `line-draw 3s ease-in-out infinite ${i * 0.2}s` }}
-          />
-        ))}
-
-        {nodes.map((node, i) => (
-          <g key={`node-${i}`}>
-            <circle
-              cx={node.cx}
-              cy={node.cy}
-              r={node.r * 3}
-              fill="hsl(17 82% 53%)"
-              fillOpacity="0.05"
-              filter="url(#nodeGlow)"
-            />
-            <circle
-              cx={node.cx}
-              cy={node.cy}
-              r={node.r}
-              fill="hsl(17 82% 53%)"
-              fillOpacity="0.5"
-              style={{ animation: `node-pulse 3s ease-in-out infinite ${node.delay}s` }}
-            />
-            <circle
-              cx={node.cx}
-              cy={node.cy}
-              r={node.r + 3}
-              fill="none"
-              stroke="hsl(17 82% 53%)"
-              strokeOpacity="0.2"
-              strokeWidth="0.5"
-            />
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-function EcosystemOrbital() {
-  const groups = [
-    { label: "Markets", angle: 0 },
-    { label: "Regulators", angle: 120 },
-    { label: "Institutions", angle: 240 },
-  ];
-
-  const r = 100;
-  const cx = 160;
-  const cy = 140;
-
-  return (
-    <div className="hidden lg:block absolute right-0 top-0 w-[320px] h-[280px] pointer-events-none opacity-40" aria-hidden="true">
-      <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-        <defs>
-          <filter id="orbGlow">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
-          </filter>
-        </defs>
-
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.12" strokeWidth="0.8" strokeDasharray="4 8" style={{ animation: "spin-slow 40s linear infinite" }} />
-        <circle cx={cx} cy={cy} r={r * 0.55} fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.08" strokeWidth="0.5" style={{ animation: "spin-slow-reverse 30s linear infinite" }} />
-
-        <circle cx={cx} cy={cy} r="6" fill="hsl(17 82% 53%)" fillOpacity="0.6" style={{ animation: "node-pulse 4s ease-in-out infinite" }} />
-        <circle cx={cx} cy={cy} r="12" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.2" strokeWidth="0.5" />
-        <circle cx={cx} cy={cy} r="20" fill="hsl(17 82% 53%)" fillOpacity="0.03" filter="url(#orbGlow)" />
-
-        {groups.map((g, i) => {
-          const rad = (g.angle * Math.PI) / 180;
-          const nx = cx + r * Math.cos(rad);
-          const ny = cy + r * Math.sin(rad);
-          return (
-            <g key={`orb-${i}`}>
-              <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="hsl(17 82% 53%)" strokeOpacity="0.12" strokeWidth="0.8" strokeDasharray="3 5" />
-              <circle cx={nx} cy={ny} r="16" fill="hsl(17 82% 53%)" fillOpacity="0.04" filter="url(#orbGlow)" />
-              <circle cx={nx} cy={ny} r="5" fill="hsl(17 82% 53%)" fillOpacity="0.45" style={{ animation: `node-pulse 3s ease-in-out infinite ${i * 0.8}s` }} />
-              <circle cx={nx} cy={ny} r="9" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.15" strokeWidth="0.5" />
-              <text x={nx} y={ny + 20} textAnchor="middle" fill="hsl(17 82% 53%)" fillOpacity="0.4" fontSize="8" fontFamily="Inter, sans-serif" letterSpacing="0.05em">
-                {g.label}
-              </text>
-            </g>
-          );
-        })}
-
-        {groups.map((g, i) => {
-          const rad1 = (g.angle * Math.PI) / 180;
-          const rad2 = (groups[(i + 1) % 3].angle * Math.PI) / 180;
-          const nx1 = cx + r * Math.cos(rad1);
-          const ny1 = cy + r * Math.sin(rad1);
-          const nx2 = cx + r * Math.cos(rad2);
-          const ny2 = cy + r * Math.sin(rad2);
-          return (
-            <line key={`arc-${i}`} x1={nx1} y1={ny1} x2={nx2} y2={ny2} stroke="hsl(17 82% 53%)" strokeOpacity="0.08" strokeWidth="0.5" strokeDasharray="2 6" />
-          );
-        })}
-      </svg>
-    </div>
-  );
-}
-
-function GeometricAccent() {
-  return (
-    <div className="absolute left-0 bottom-0 w-[200px] h-[200px] md:w-[300px] md:h-[300px] pointer-events-none opacity-[0.12]" aria-hidden="true">
-      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-        <polygon points="150,20 280,170 20,170" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.3" strokeWidth="0.5" />
-        <polygon points="150,50 250,160 50,160" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.2" strokeWidth="0.5" />
-        <polygon points="150,80 220,150 80,150" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.15" strokeWidth="0.5" />
-
-        <line x1="150" y1="20" x2="150" y2="170" stroke="hsl(17 82% 53%)" strokeOpacity="0.1" strokeWidth="0.5" />
-        <line x1="20" y1="170" x2="280" y2="170" stroke="hsl(17 82% 53%)" strokeOpacity="0.1" strokeWidth="0.5" />
-
-        <circle cx="150" cy="20" r="2.5" fill="hsl(17 82% 53%)" fillOpacity="0.35" style={{ animation: "node-pulse 4s ease-in-out infinite" }} />
-        <circle cx="280" cy="170" r="2.5" fill="hsl(17 82% 53%)" fillOpacity="0.35" style={{ animation: "node-pulse 4s ease-in-out infinite 1.3s" }} />
-        <circle cx="20" cy="170" r="2.5" fill="hsl(17 82% 53%)" fillOpacity="0.35" style={{ animation: "node-pulse 4s ease-in-out infinite 2.6s" }} />
-
-        <path d="M50,200 Q100,250 50,300" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.1" strokeWidth="0.5" />
-        <path d="M80,200 Q130,250 80,300" fill="none" stroke="hsl(17 82% 53%)" strokeOpacity="0.08" strokeWidth="0.5" />
-      </svg>
-    </div>
-  );
-}
-
-function GradientDivider() {
-  return <div className="gradient-divider" aria-hidden="true" />;
 }
 
 function Header() {
@@ -347,13 +167,8 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="min-h-screen flex items-center relative overflow-hidden" data-testid="section-hero">
+    <section className="min-h-screen flex items-center relative" data-testid="section-hero">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] via-transparent to-transparent" />
-      <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full blur-[160px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.1) 0%, transparent 70%)", animation: "glow-pulse 6s ease-in-out infinite, glow-drift 15s ease-in-out infinite" }} aria-hidden="true" />
-      <div className="absolute top-0 right-0 w-[700px] h-[700px] rounded-full blur-[180px] -translate-y-1/3 translate-x-1/4 pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.07) 0%, transparent 60%)", animation: "glow-pulse 8s ease-in-out infinite 2s" }} aria-hidden="true" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full blur-[140px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.06) 0%, transparent 70%)", animation: "glow-pulse 7s ease-in-out infinite 1s" }} aria-hidden="true" />
-      <HeroWaves />
-      <HeroGeometric />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-32 md:py-40 lg:py-48 relative z-10">
         <FadeInSection>
           <div className="max-w-4xl">
@@ -393,10 +208,7 @@ function WhyWeExist() {
   ];
 
   return (
-    <section id="why" className="py-24 md:py-32 lg:py-40 relative overflow-hidden" data-testid="section-why">
-      <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] via-transparent to-transparent" />
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full blur-[180px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.05) 0%, transparent 70%)" }} aria-hidden="true" />
-      <NetworkGraphic />
+    <section id="why" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-why">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
           <div className="flex items-center gap-3 mb-12">
@@ -484,16 +296,14 @@ function WhoWeWorkWith() {
   ];
 
   return (
-    <section id="who" className="py-24 md:py-32 lg:py-40 relative overflow-hidden" data-testid="section-who">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[200px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.05) 0%, transparent 70%)" }} aria-hidden="true" />
+    <section id="who" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-who">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <div className="flex items-center gap-3 mb-16 relative">
+          <div className="flex items-center gap-3 mb-16">
             <div className="h-[2px] w-8 bg-primary" />
             <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-who-label">
               Who We Work With
             </h2>
-            <EcosystemOrbital />
           </div>
         </FadeInSection>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -558,10 +368,7 @@ function WhatWeDo() {
   ];
 
   return (
-    <section id="what" className="py-24 md:py-32 lg:py-40 relative overflow-hidden" data-testid="section-what">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.015] to-transparent" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full blur-[160px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.04) 0%, transparent 70%)" }} aria-hidden="true" />
-      <GeometricAccent />
+    <section id="what" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-what">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
           <div className="flex items-center gap-3 mb-16">
@@ -601,8 +408,6 @@ function WhatWeDo() {
 function ClosingSection() {
   return (
     <section className="py-24 md:py-32 lg:py-40 relative" data-testid="section-closing">
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.02] to-transparent" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full blur-[200px] pointer-events-none" style={{ background: "radial-gradient(ellipse, hsl(17 82% 53% / 0.06) 0%, transparent 70%)", animation: "glow-pulse 8s ease-in-out infinite" }} aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
           <div className="max-w-4xl mx-auto text-center">
@@ -675,13 +480,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <GradientDivider />
+        <WarmLightBand variant="hero" />
         <WhyWeExist />
-        <GradientDivider />
+        <WarmLightBand variant="wide" />
         <WhoWeWorkWith />
-        <GradientDivider />
+        <WarmLightBand variant="narrow" />
         <WhatWeDo />
-        <GradientDivider />
+        <WarmLightBand variant="wide" flip />
         <ClosingSection />
       </main>
       <Footer />
