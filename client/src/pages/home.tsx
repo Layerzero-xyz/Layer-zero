@@ -106,9 +106,17 @@ function Hero() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-light leading-[1.08] tracking-tight text-white" data-testid="text-hero-headline">
               Building credible pathways for emerging technologies in Pakistan
             </h1>
-            <p className="mt-8 md:mt-10 text-base md:text-lg text-white/60 max-w-3xl leading-relaxed" data-testid="text-hero-subtext">
-              Layer Zero is a Pakistan-based firm that supports the responsible entry, regulation, and development of emerging technology sectors. We work with market participants, regulators, and institutions to align innovation with regulatory clarity, ecosystem readiness, and long-term public value.
-            </p>
+            <div className="mt-8 md:mt-10 max-w-3xl space-y-4" data-testid="text-hero-subtext">
+              <p className="text-base md:text-lg text-white/60 leading-relaxed">
+                Layer Zero is a Pakistan-based initiative focused on the responsible growth of blockchain, Web3, and digital asset ecosystems.
+              </p>
+              <p className="text-base md:text-lg text-white/60 leading-relaxed">
+                We work with companies, regulators, universities, and institutions to align innovation with regulatory clarity, ecosystem development, and long-term public value.
+              </p>
+              <p className="text-base md:text-lg text-white/60 leading-relaxed">
+                Through education, partnerships, ecosystem programs, and regulatory engagement, Layer Zero helps emerging technologies develop within credible and sustainable frameworks.
+              </p>
+            </div>
             <div className="mt-10 flex items-center gap-6">
               <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-white text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-get-in-touch">
                 Get in touch
