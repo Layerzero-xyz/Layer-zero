@@ -201,6 +201,8 @@ function WhyWeExist() {
 }
 
 function WhoWeWorkWith() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const audiences = [
     {
       title: "Market Participants and Exchanges",
@@ -242,9 +244,6 @@ function WhoWeWorkWith() {
     }
   ];
 
-  const featured = audiences[0];
-  const rest = audiences.slice(1);
-
   return (
     <section id="who" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-who">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
@@ -257,71 +256,79 @@ function WhoWeWorkWith() {
           </div>
         </FadeInSection>
 
-        <FadeInSection delay={0.1}>
-          <div className="card-glow group rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500 p-8 md:p-12 mb-8" data-testid="audience-0">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-              <div className="lg:col-span-5">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary w-fit mb-6">
-                  <featured.icon className="w-7 h-7" />
-                </div>
-                <h3 className="text-xl md:text-2xl font-medium text-white mb-4 tracking-tight">
-                  {featured.title}
-                </h3>
-                <p className="text-sm md:text-base text-white/55 leading-relaxed mb-6">
-                  {featured.description}
-                </p>
-                <div className="pt-5 border-t border-white/[0.06]">
-                  <p className="text-sm text-white/50 italic leading-relaxed">
-                    {featured.closing}
-                  </p>
-                </div>
-              </div>
-              <div className="lg:col-span-7 lg:border-l lg:border-white/[0.06] lg:pl-12">
-                <p className="text-xs uppercase tracking-[0.15em] text-primary/80 mb-6 font-medium">Our work includes</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-                  {featured.services.map((service, serviceIndex) => (
-                    <div key={serviceIndex} className="flex items-start gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full border border-primary/40 mt-[0.45em] shrink-0" />
-                      <span className="text-sm text-white/65 leading-relaxed">{service}</span>
+        <div className="border-t border-white/[0.06]">
+          {audiences.map((audience, index) => {
+            const isActive = activeIndex === index;
+            const Icon = audience.icon;
+            return (
+              <FadeInSection key={audience.title} delay={0.1 + index * 0.08}>
+                <div
+                  className="border-b border-white/[0.06]"
+                  data-testid={`audience-${index}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(isActive ? -1 : index)}
+                    className="w-full text-left py-6 md:py-8 flex items-center gap-5 md:gap-8 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg"
+                    data-testid={`button-audience-${index}`}
+                    aria-expanded={isActive}
+                  >
+                    <div className={`p-3 rounded-lg transition-colors duration-300 shrink-0 ${isActive ? "bg-primary/15 text-primary" : "bg-white/[0.04] text-white/40 group-hover:bg-primary/10 group-hover:text-primary"}`}>
+                      <Icon className="w-6 h-6" />
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </FadeInSection>
+                    <div className="flex-1 min-w-0">
+                      <h3 className={`text-lg md:text-xl font-medium tracking-tight transition-colors duration-300 ${isActive ? "text-white" : "text-white/70 group-hover:text-white"}`}>
+                        {audience.title}
+                      </h3>
+                      <p className={`text-sm mt-1 leading-relaxed transition-colors duration-300 line-clamp-1 md:line-clamp-none ${isActive ? "text-white/55" : "text-white/35 group-hover:text-white/50"}`}>
+                        {audience.description}
+                      </p>
+                    </div>
+                    <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${isActive ? "border-primary/40 bg-primary/10" : "border-white/[0.08] group-hover:border-primary/30"}`}>
+                      <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isActive ? "rotate-90 text-primary" : "text-white/40 group-hover:text-primary/60"}`} />
+                    </div>
+                  </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {rest.map((audience, index) => (
-            <FadeInSection key={audience.title} delay={0.2 + index * 0.1}>
-              <div className="card-glow group h-full p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500" data-testid={`audience-${index + 1}`}>
-                <div className="p-3 rounded-lg bg-primary/10 text-primary w-fit mb-6">
-                  <audience.icon className="w-6 h-6" />
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-8 md:pb-10 pl-0 md:pl-[4.5rem]">
+                          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-6 md:p-8">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                              <div>
+                                <p className="text-xs uppercase tracking-[0.15em] text-primary/80 mb-5 font-medium">Our work includes</p>
+                                <ul className="space-y-3">
+                                  {audience.services.map((service, serviceIndex) => (
+                                    <li key={serviceIndex} className="flex items-start gap-3">
+                                      <div className="w-1.5 h-1.5 rounded-full border border-primary/40 mt-[0.5em] shrink-0" />
+                                      <span className="text-sm text-white/65 leading-relaxed">{service}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                              <div className="flex items-end">
+                                <div className="pt-5 lg:pt-0 lg:pl-8 lg:border-l border-t lg:border-t-0 border-white/[0.06] w-full">
+                                  <p className="text-sm text-white/50 italic leading-relaxed pt-5 lg:pt-0">
+                                    {audience.closing}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-                <h3 className="text-lg md:text-xl font-medium text-white mb-4 tracking-tight">
-                  {audience.title}
-                </h3>
-                <p className="text-sm text-white/55 leading-relaxed mb-6">
-                  {audience.description}
-                </p>
-                <div className="mb-6">
-                  <p className="text-xs uppercase tracking-[0.15em] text-primary/80 mb-4 font-medium">Our work includes</p>
-                  <ul className="space-y-2.5">
-                    {audience.services.map((service, serviceIndex) => (
-                      <li key={serviceIndex} className="text-sm text-white/65 pl-5 relative before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:w-1.5 before:h-1.5 before:border before:border-primary/40 before:rounded-full">
-                        {service}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="pt-5 border-t border-white/[0.06]">
-                  <p className="text-sm text-white/50 italic leading-relaxed">
-                    {audience.closing}
-                  </p>
-                </div>
-              </div>
-            </FadeInSection>
-          ))}
+              </FadeInSection>
+            );
+          })}
         </div>
       </div>
     </section>
