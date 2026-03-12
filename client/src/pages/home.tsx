@@ -30,6 +30,18 @@ function FadeInSection({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
+function SectionDivider() {
+  return (
+    <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <div className="flex items-center gap-4">
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
+        <div className="w-1 h-1 rounded-full bg-primary/40" />
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
+      </div>
+    </div>
+  );
+}
+
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -77,9 +89,14 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="min-h-screen flex items-center relative" data-testid="section-hero">
+    <section className="min-h-screen flex items-center relative overflow-hidden" data-testid="section-hero">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] via-transparent to-transparent" />
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-32 md:py-40 lg:py-48 relative z-10">
+      <div className="absolute top-1/2 -right-20 md:right-0 -translate-y-1/2 select-none pointer-events-none" aria-hidden="true">
+        <span className="text-[12rem] sm:text-[16rem] md:text-[22rem] lg:text-[28rem] font-extralight tracking-tighter text-white/[0.02] leading-none">
+          LZ
+        </span>
+      </div>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-32 md:py-40 lg:py-48 relative z-10 w-full">
         <FadeInSection>
           <div className="max-w-4xl">
             <div className="flex items-center gap-3 mb-8">
@@ -121,43 +138,63 @@ function WhyWeExist() {
     <section id="why" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-why">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <div className="flex items-center gap-3 mb-12">
+          <div className="flex items-center gap-3 mb-16 md:mb-20">
             <div className="h-[2px] w-8 bg-primary" />
             <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-why-label">
               Why Layer Zero Exists
             </h2>
           </div>
         </FadeInSection>
-        <div className="max-w-5xl">
-          <FadeInSection delay={0.1}>
-            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.25] text-white mb-16" data-testid="text-why-intro">
-              Emerging technology markets fail when participants, regulators, and institutions move in isolation.
-            </p>
-          </FadeInSection>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
-            {problems.map((problem, index) => (
-              <FadeInSection key={problem.text} delay={0.15 + index * 0.06}>
-                <div className="card-glow group p-6 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/20 transition-all duration-300" data-testid={`problem-${index}`}>
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0 mt-0.5">
-                      <problem.icon className="w-5 h-5" />
-                    </div>
-                    <p className="text-[15px] md:text-base text-white/75 leading-relaxed">
-                      {problem.text}
-                    </p>
-                  </div>
-                </div>
-              </FadeInSection>
-            ))}
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-20">
+          <div className="lg:col-span-5">
+            <FadeInSection delay={0.1}>
+              <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.25] text-white lg:sticky lg:top-32" data-testid="text-why-intro">
+                Emerging technology markets fail when participants, regulators, and institutions move in isolation.
+              </p>
+            </FadeInSection>
           </div>
-          <FadeInSection delay={0.45}>
-            <div className="pl-6 border-l-2 border-primary/30">
-              <p className="text-base md:text-lg text-white/65 leading-relaxed" data-testid="text-why-conclusion">
+
+          <div className="lg:col-span-7">
+            <div className="relative">
+              <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary/30 via-primary/10 to-transparent hidden md:block" />
+              <div className="space-y-0">
+                {problems.map((problem, index) => (
+                  <FadeInSection key={problem.text} delay={0.15 + index * 0.08}>
+                    <div className="group flex items-start gap-6 md:gap-8 py-6 md:py-8 md:pl-12 relative" data-testid={`problem-${index}`}>
+                      <div className="absolute left-[13px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-primary/40 bg-background group-hover:border-primary group-hover:bg-primary/20 transition-all duration-300 hidden md:block" />
+                      <span className="text-3xl md:text-4xl font-extralight text-primary/20 group-hover:text-primary/40 transition-colors duration-300 select-none shrink-0 tabular-nums w-12 text-right">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div className="flex items-start gap-4 flex-1 min-w-0">
+                        <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0 mt-0.5 group-hover:bg-primary/15 transition-colors duration-300">
+                          <problem.icon className="w-5 h-5" />
+                        </div>
+                        <p className="text-[15px] md:text-base text-white/70 leading-relaxed group-hover:text-white/90 transition-colors duration-300">
+                          {problem.text}
+                        </p>
+                      </div>
+                    </div>
+                    {index < problems.length - 1 && (
+                      <div className="h-px bg-white/[0.04] md:ml-12" />
+                    )}
+                  </FadeInSection>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <FadeInSection delay={0.5}>
+          <div className="relative max-w-4xl">
+            <div className="absolute -left-4 md:-left-6 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-primary/50 to-primary/10" />
+            <div className="pl-6 md:pl-10">
+              <p className="text-base md:text-lg lg:text-xl text-white/65 leading-relaxed" data-testid="text-why-conclusion">
                 Layer Zero exists to close these gaps by working across the full system, enabling emerging technologies to develop within credible, well-governed, and locally grounded frameworks.
               </p>
             </div>
-          </FadeInSection>
-        </div>
+          </div>
+        </FadeInSection>
       </div>
     </section>
   );
@@ -205,21 +242,59 @@ function WhoWeWorkWith() {
     }
   ];
 
+  const featured = audiences[0];
+  const rest = audiences.slice(1);
+
   return (
     <section id="who" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-who">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <div className="flex items-center gap-3 mb-16">
+          <div className="flex items-center gap-3 mb-16 md:mb-20">
             <div className="h-[2px] w-8 bg-primary" />
             <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-who-label">
               Who We Work With
             </h2>
           </div>
         </FadeInSection>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {audiences.map((audience, index) => (
-            <FadeInSection key={audience.title} delay={index * 0.1}>
-              <div className="card-glow group h-full p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500" data-testid={`audience-${index}`}>
+
+        <FadeInSection delay={0.1}>
+          <div className="card-glow group rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500 p-8 md:p-12 mb-8" data-testid="audience-0">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+              <div className="lg:col-span-5">
+                <div className="p-3 rounded-lg bg-primary/10 text-primary w-fit mb-6">
+                  <featured.icon className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl md:text-2xl font-medium text-white mb-4 tracking-tight">
+                  {featured.title}
+                </h3>
+                <p className="text-sm md:text-base text-white/55 leading-relaxed mb-6">
+                  {featured.description}
+                </p>
+                <div className="pt-5 border-t border-white/[0.06]">
+                  <p className="text-sm text-white/50 italic leading-relaxed">
+                    {featured.closing}
+                  </p>
+                </div>
+              </div>
+              <div className="lg:col-span-7 lg:border-l lg:border-white/[0.06] lg:pl-12">
+                <p className="text-xs uppercase tracking-[0.15em] text-primary/80 mb-6 font-medium">Our work includes</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                  {featured.services.map((service, serviceIndex) => (
+                    <div key={serviceIndex} className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full border border-primary/40 mt-[0.45em] shrink-0" />
+                      <span className="text-sm text-white/65 leading-relaxed">{service}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </FadeInSection>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {rest.map((audience, index) => (
+            <FadeInSection key={audience.title} delay={0.2 + index * 0.1}>
+              <div className="card-glow group h-full p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500" data-testid={`audience-${index + 1}`}>
                 <div className="p-3 rounded-lg bg-primary/10 text-primary w-fit mb-6">
                   <audience.icon className="w-6 h-6" />
                 </div>
@@ -281,34 +356,48 @@ function WhatWeDo() {
     <section id="what" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-what">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <div className="flex items-center gap-3 mb-16">
+          <div className="flex items-center gap-3 mb-16 md:mb-20">
             <div className="h-[2px] w-8 bg-primary" />
             <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-what-label">
               What We Do
             </h2>
           </div>
         </FadeInSection>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((service, index) => (
-            <FadeInSection key={service.title} delay={index * 0.08}>
-              <div className="card-glow group relative p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500 overflow-hidden" data-testid={`service-${index}`}>
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/60 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="flex items-start gap-5">
-                  <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0">
-                    <service.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-medium text-white mb-2.5 tracking-tight">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm text-white/55 leading-relaxed">
-                      {service.description}
-                    </p>
+
+        <div className="space-y-0">
+          {services.map((service, index) => {
+            const isEven = index % 2 === 0;
+            return (
+              <FadeInSection key={service.title} delay={index * 0.1}>
+                <div
+                  className="group relative py-10 md:py-14 lg:py-16"
+                  data-testid={`service-${index}`}
+                >
+                  {index > 0 && (
+                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+                  )}
+                  <div className={`flex flex-col md:flex-row items-start gap-6 md:gap-10 lg:gap-16 ${!isEven ? "md:flex-row-reverse" : ""}`}>
+                    <div className="flex items-baseline gap-4 md:gap-6 shrink-0 md:w-48 lg:w-56">
+                      <span className="text-5xl md:text-6xl lg:text-7xl font-extralight text-primary/15 group-hover:text-primary/30 transition-colors duration-500 tabular-nums leading-none select-none">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/15 transition-colors duration-300">
+                        <service.icon className="w-5 h-5" />
+                      </div>
+                    </div>
+                    <div className={`flex-1 min-w-0 ${!isEven ? "md:text-right" : ""}`}>
+                      <h3 className="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight group-hover:text-white transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-sm md:text-base text-white/55 leading-relaxed max-w-xl group-hover:text-white/65 transition-colors duration-300">
+                        {service.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </FadeInSection>
-          ))}
+              </FadeInSection>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -320,22 +409,25 @@ function ClosingSection() {
     <section className="py-24 md:py-32 lg:py-40 relative" data-testid="section-closing">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-3 mb-10">
-              <div className="h-[1px] w-10 bg-primary/40" />
-              <div className="w-2 h-2 rounded-full bg-primary" />
-              <div className="h-[1px] w-10 bg-primary/40" />
+          <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.02] p-10 md:p-16 lg:p-20">
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+            <div className="max-w-4xl mx-auto text-center">
+              <div className="inline-flex items-center gap-3 mb-10">
+                <div className="h-[1px] w-10 bg-primary/40" />
+                <div className="w-2 h-2 rounded-full bg-primary" />
+                <div className="h-[1px] w-10 bg-primary/40" />
+              </div>
+              <p className="text-2xl md:text-3xl lg:text-[2.75rem] font-light leading-[1.25] text-white mb-8" data-testid="text-closing-primary">
+                Layer Zero operates where markets, regulation, and institutions meet.
+              </p>
+              <p className="text-base md:text-lg text-white/55 leading-relaxed max-w-3xl mx-auto mb-12" data-testid="text-closing-secondary">
+                Our role is not to promote technology for its own sake, but to ensure that innovation in Pakistan develops within frameworks that are credible, governable, and aligned with long-term economic and public interest.
+              </p>
+              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-white text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-contact-closing">
+                Start a conversation
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </a>
             </div>
-            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.3] text-white mb-8" data-testid="text-closing-primary">
-              Layer Zero operates where markets, regulation, and institutions meet.
-            </p>
-            <p className="text-base md:text-lg text-white/55 leading-relaxed max-w-3xl mx-auto mb-10" data-testid="text-closing-secondary">
-              Our role is not to promote technology for its own sake, but to ensure that innovation in Pakistan develops within frameworks that are credible, governable, and aligned with long-term economic and public interest.
-            </p>
-            <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-white text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-contact-closing">
-              Start a conversation
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </a>
           </div>
         </FadeInSection>
       </div>
@@ -390,9 +482,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <SectionDivider />
         <WhyWeExist />
+        <SectionDivider />
         <WhoWeWorkWith />
+        <SectionDivider />
         <WhatWeDo />
+        <SectionDivider />
         <ClosingSection />
       </main>
       <Footer />
