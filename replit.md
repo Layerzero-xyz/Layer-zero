@@ -4,7 +4,7 @@
 
 Layer Zero is a premium, minimalist institutional website for a platform company focused on ecosystem growth, regulation, policy design, and sector-building for Web3, digital assets, AI, and emerging technologies. The platform works with governments, regulators, institutions, and ecosystem builders.
 
-The design philosophy emphasizes Apple-level minimalism with a calm, authoritative, and understated tone. The visual identity avoids crypto aesthetics, gradients, and neon colors in favor of abundant white space, precise typography, and subtle motion.
+The design philosophy emphasizes premium institutional aesthetics with a calm, authoritative, and understated tone. The visual identity uses the brand color palette: dark near-black backgrounds, burnt orange accent color, white headings, and warm cream secondary text. It avoids crypto aesthetics and neon colors.
 
 ## User Preferences
 
@@ -51,10 +51,13 @@ Preferred communication style: Simple, everyday language.
 ```
 
 ### Design System
-- **Color Palette**: Off-white background (#FAFAF9), near-black text (#1A1A1A), muted graphite accents
-- **Typography**: Inter font family with strong hierarchy (text-6xl to text-sm)
-- **Spacing**: Generous white space using Tailwind's spacing scale (8, 12, 16, 20, 24, 32)
+- **Color Palette**: Dark near-black background (HSL 20 10% 7%), burnt orange accent (HSL 17 82% 53%), white text, warm cream secondary text (white/55-65 opacity)
+- **Typography**: Inter font family with strong hierarchy (text-[4.5rem] to text-xs)
+- **Spacing**: Generous spacing using Tailwind's spacing scale with generous section padding (py-24 to py-48)
 - **Components**: Custom-themed shadcn/ui components with CSS variables for theming
+- **Cards**: Semi-transparent white backgrounds (bg-white/[0.02]) with subtle borders (border-white/[0.06]) and orange hover accents
+- **Icons**: Lucide React icons used throughout for visual hierarchy
+- **Mobile Navigation**: Hamburger menu with animated slide-down panel
 
 ## External Dependencies
 

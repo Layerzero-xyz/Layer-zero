@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
-import { motion, useInView, useAnimation } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useAnimation, AnimatePresence } from "framer-motion";
+import { ArrowRight, Globe, Shield, Building2, Scale, Users, BookOpen, Layers, ChevronRight, Menu, X } from "lucide-react";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -30,33 +31,78 @@ function FadeInSection({ children, className = "", delay = 0 }: { children: Reac
 }
 
 function Header() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <div className="flex items-center justify-end h-16 md:h-20">
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#why" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-why">Why We Exist</a>
-            <a href="#who" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-who">Who We Work With</a>
-            <a href="#what" className="text-xs text-muted-foreground hover:text-foreground transition-colors" data-testid="link-what">What We Do</a>
+          <nav className="hidden md:flex items-center gap-10">
+            <a href="#why" className="text-[13px] tracking-wide text-white/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-why">Why We Exist</a>
+            <a href="#who" className="text-[13px] tracking-wide text-white/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-who">Who We Work With</a>
+            <a href="#what" className="text-[13px] tracking-wide text-white/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-what">What We Do</a>
+            <a href="mailto:contact@layer-zero.xyz" className="text-[13px] tracking-wide px-5 py-2 rounded-full border border-primary/40 text-primary hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 transition-all duration-300" data-testid="link-contact-nav">Contact</a>
           </nav>
+          <button
+            className="md:hidden p-2 text-white/60 hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg transition-colors"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            data-testid="button-mobile-menu"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden border-t border-white/[0.06] bg-background/95 backdrop-blur-md overflow-hidden"
+          >
+            <div className="px-6 py-6 flex flex-col gap-4">
+              <a href="#why" onClick={() => setMobileOpen(false)} className="text-sm text-white/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-why-mobile">Why We Exist</a>
+              <a href="#who" onClick={() => setMobileOpen(false)} className="text-sm text-white/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-who-mobile">Who We Work With</a>
+              <a href="#what" onClick={() => setMobileOpen(false)} className="text-sm text-white/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-what-mobile">What We Do</a>
+              <a href="mailto:contact@layer-zero.xyz" className="text-sm text-primary hover:brightness-110 focus-visible:outline-none focus-visible:underline transition-colors" data-testid="link-contact-mobile">Contact</a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20" data-testid="section-hero">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-32 lg:py-40">
+    <section className="min-h-screen flex items-center relative overflow-hidden" data-testid="section-hero">
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] via-transparent to-transparent" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/[0.04] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4" />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-32 md:py-40 lg:py-48 relative z-10">
         <FadeInSection>
           <div className="max-w-4xl">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light leading-[1.1] tracking-tight text-foreground" data-testid="text-hero-headline">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="h-[2px] w-12 bg-primary" />
+              <span className="text-primary text-xs uppercase tracking-[0.25em] font-medium">Layer Zero</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-light leading-[1.08] tracking-tight text-white" data-testid="text-hero-headline">
               Building credible pathways for emerging technologies in Pakistan
             </h1>
-            <p className="mt-8 md:mt-12 text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed" data-testid="text-hero-subtext">
+            <p className="mt-8 md:mt-10 text-base md:text-lg text-white/60 max-w-3xl leading-relaxed" data-testid="text-hero-subtext">
               Layer Zero is a Pakistan-based firm that supports the responsible entry, regulation, and development of emerging technology sectors. We work with market participants, regulators, and institutions to align innovation with regulatory clarity, ecosystem readiness, and long-term public value.
             </p>
+            <div className="mt-10 flex items-center gap-6">
+              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-white text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-get-in-touch">
+                Get in touch
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+              <a href="#why" className="group inline-flex items-center gap-2 text-sm text-white/50 hover:text-white/80 focus-visible:text-white/80 focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-learn-more">
+                Learn more
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+            </div>
           </div>
         </FadeInSection>
       </div>
@@ -66,39 +112,52 @@ function Hero() {
 
 function WhyWeExist() {
   const problems = [
-    "Exchanges struggle to localise responsibly.",
-    "Regulators face capacity and communication gaps.",
-    "Institutions lack sector-specific expertise.",
-    "Ecosystems grow without structure."
+    { text: "Exchanges struggle to localise responsibly.", icon: Globe },
+    { text: "Regulators face capacity and communication gaps.", icon: Shield },
+    { text: "Institutions lack sector-specific expertise.", icon: Building2 },
+    { text: "Ecosystems grow without structure.", icon: Layers }
   ];
 
   return (
-    <section id="why" className="py-24 md:py-32 lg:py-40" data-testid="section-why">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+    <section id="why" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-why">
+      <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent" />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8" data-testid="text-why-label">
-            Why Layer Zero Exists
-          </h2>
+          <div className="flex items-center gap-3 mb-12">
+            <div className="h-[2px] w-8 bg-primary" />
+            <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-why-label">
+              Why Layer Zero Exists
+            </h2>
+          </div>
         </FadeInSection>
-        <div className="max-w-4xl">
+        <div className="max-w-5xl">
           <FadeInSection delay={0.1}>
-            <p className="text-xl md:text-2xl lg:text-3xl font-light leading-relaxed text-foreground mb-12" data-testid="text-why-intro">
+            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.25] text-white mb-16" data-testid="text-why-intro">
               Emerging technology markets fail when participants, regulators, and institutions move in isolation.
             </p>
           </FadeInSection>
-          <div className="space-y-4 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
             {problems.map((problem, index) => (
-              <FadeInSection key={problem} delay={0.15 + index * 0.05}>
-                <p className="text-base md:text-lg text-muted-foreground" data-testid={`problem-${index}`}>
-                  {problem}
-                </p>
+              <FadeInSection key={problem.text} delay={0.15 + index * 0.06}>
+                <div className="group p-6 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/20 transition-all duration-300" data-testid={`problem-${index}`}>
+                  <div className="flex items-start gap-4">
+                    <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0 mt-0.5">
+                      <problem.icon className="w-5 h-5" />
+                    </div>
+                    <p className="text-[15px] md:text-base text-white/75 leading-relaxed">
+                      {problem.text}
+                    </p>
+                  </div>
+                </div>
               </FadeInSection>
             ))}
           </div>
-          <FadeInSection delay={0.4}>
-            <p className="text-base md:text-lg text-foreground leading-relaxed" data-testid="text-why-conclusion">
-              Layer Zero exists to close these gaps by working across the full system, enabling emerging technologies to develop within credible, well-governed, and locally grounded frameworks.
-            </p>
+          <FadeInSection delay={0.45}>
+            <div className="pl-6 border-l-2 border-primary/30">
+              <p className="text-base md:text-lg text-white/65 leading-relaxed" data-testid="text-why-conclusion">
+                Layer Zero exists to close these gaps by working across the full system, enabling emerging technologies to develop within credible, well-governed, and locally grounded frameworks.
+              </p>
+            </div>
           </FadeInSection>
         </div>
       </div>
@@ -110,6 +169,7 @@ function WhoWeWorkWith() {
   const audiences = [
     {
       title: "Market Participants and Exchanges",
+      icon: Globe,
       description: "We support international and domestic technology platforms, including cryptocurrency exchanges, seeking to establish a compliant and sustainable presence in Pakistan.",
       services: [
         "Market entry strategy and local positioning",
@@ -122,6 +182,7 @@ function WhoWeWorkWith() {
     },
     {
       title: "Regulatory and Public Institutions",
+      icon: Scale,
       description: "We work with regulators and public sector bodies involved in the oversight of emerging technologies.",
       services: [
         "Regulatory communication and public engagement strategies",
@@ -134,6 +195,7 @@ function WhoWeWorkWith() {
     },
     {
       title: "Legal, Advisory, and Professional Firms",
+      icon: Users,
       description: "We work alongside law firms, advisors, and professional service providers seeking to build deeper capability in emerging technology sectors.",
       services: [
         "Technical and sectoral capacity-building",
@@ -149,33 +211,41 @@ function WhoWeWorkWith() {
     <section id="who" className="py-24 md:py-32 lg:py-40" data-testid="section-who">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <FadeInSection>
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-16" data-testid="text-who-label">
-            Who We Work With
-          </h2>
+          <div className="flex items-center gap-3 mb-16">
+            <div className="h-[2px] w-8 bg-primary" />
+            <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-who-label">
+              Who We Work With
+            </h2>
+          </div>
         </FadeInSection>
-        <div className="space-y-20 md:space-y-24">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {audiences.map((audience, index) => (
             <FadeInSection key={audience.title} delay={index * 0.1}>
-              <div className="max-w-3xl" data-testid={`audience-${index}`}>
-                <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4 tracking-tight">
+              <div className="group h-full p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500" data-testid={`audience-${index}`}>
+                <div className="p-3 rounded-lg bg-primary/10 text-primary w-fit mb-6">
+                  <audience.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg md:text-xl font-medium text-white mb-4 tracking-tight">
                   {audience.title}
                 </h3>
-                <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
+                <p className="text-sm text-white/55 leading-relaxed mb-6">
                   {audience.description}
                 </p>
-                <div className="mb-8">
-                  <p className="text-sm text-muted-foreground mb-4">Our work includes:</p>
-                  <ul className="space-y-2">
+                <div className="mb-6">
+                  <p className="text-xs uppercase tracking-[0.15em] text-primary/80 mb-4 font-medium">Our work includes</p>
+                  <ul className="space-y-2.5">
                     {audience.services.map((service, serviceIndex) => (
-                      <li key={serviceIndex} className="text-sm md:text-base text-foreground pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-1 before:h-1 before:bg-muted-foreground before:rounded-full">
+                      <li key={serviceIndex} className="text-sm text-white/65 pl-5 relative before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:w-1.5 before:h-1.5 before:border before:border-primary/40 before:rounded-full">
                         {service}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <p className="text-sm md:text-base text-muted-foreground italic">
-                  {audience.closing}
-                </p>
+                <div className="pt-5 border-t border-white/[0.06]">
+                  <p className="text-sm text-white/50 italic leading-relaxed">
+                    {audience.closing}
+                  </p>
+                </div>
               </div>
             </FadeInSection>
           ))}
@@ -189,40 +259,56 @@ function WhatWeDo() {
   const services = [
     {
       title: "Market Entry and Localisation",
+      icon: Globe,
       description: "Supporting compliant entry and sustainable local engagement for emerging technology firms."
     },
     {
       title: "Regulatory and Policy Support",
+      icon: Shield,
       description: "Assisting in the design, interpretation, and communication of regulatory and policy frameworks."
     },
     {
       title: "Ecosystem and Sector Development",
+      icon: Layers,
       description: "Enabling structured ecosystem growth through coordination between public and private stakeholders."
     },
     {
       title: "Institutional Capacity-Building",
+      icon: BookOpen,
       description: "Strengthening institutional understanding and readiness across regulators, legal professionals, and ecosystem actors."
     }
   ];
 
   return (
-    <section id="what" className="py-24 md:py-32 lg:py-40" data-testid="section-what">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+    <section id="what" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-what">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.01] to-transparent" />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-16" data-testid="text-what-label">
-            What We Do
-          </h2>
+          <div className="flex items-center gap-3 mb-16">
+            <div className="h-[2px] w-8 bg-primary" />
+            <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-what-label">
+              What We Do
+            </h2>
+          </div>
         </FadeInSection>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map((service, index) => (
             <FadeInSection key={service.title} delay={index * 0.08}>
-              <div data-testid={`service-${index}`}>
-                <h3 className="text-lg md:text-xl font-medium text-foreground mb-3 tracking-tight">
-                  {service.title}
-                </h3>
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  {service.description}
-                </p>
+              <div className="group relative p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500 overflow-hidden" data-testid={`service-${index}`}>
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/60 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="flex items-start gap-5">
+                  <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0">
+                    <service.icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-medium text-white mb-2.5 tracking-tight">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-white/55 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
               </div>
             </FadeInSection>
           ))}
@@ -232,19 +318,28 @@ function WhatWeDo() {
   );
 }
 
-
 function ClosingSection() {
   return (
-    <section className="py-24 md:py-32 lg:py-40 border-t border-border" data-testid="section-closing">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+    <section className="py-24 md:py-32 lg:py-40 relative" data-testid="section-closing">
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.02] to-transparent" />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <div className="max-w-4xl">
-            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed text-foreground mb-8" data-testid="text-closing-primary">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-3 mb-10">
+              <div className="h-[1px] w-10 bg-primary/40" />
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <div className="h-[1px] w-10 bg-primary/40" />
+            </div>
+            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.3] text-white mb-8" data-testid="text-closing-primary">
               Layer Zero operates where markets, regulation, and institutions meet.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed" data-testid="text-closing-secondary">
+            <p className="text-base md:text-lg text-white/55 leading-relaxed max-w-3xl mx-auto mb-10" data-testid="text-closing-secondary">
               Our role is not to promote technology for its own sake, but to ensure that innovation in Pakistan develops within frameworks that are credible, governable, and aligned with long-term economic and public interest.
             </p>
+            <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-white text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-contact-closing">
+              Start a conversation
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </a>
           </div>
         </FadeInSection>
       </div>
@@ -254,31 +349,34 @@ function ClosingSection() {
 
 function Footer() {
   const currentYear = new Date().getFullYear();
-  
+
   return (
-    <footer className="py-16 md:py-24 border-t border-border" data-testid="section-footer">
+    <footer className="py-16 md:py-20 border-t border-white/[0.06]" data-testid="section-footer">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
           <div>
-            <span className="text-sm font-medium text-foreground block mb-4" data-testid="text-footer-logo">
-              Layer Zero
-            </span>
-            <span className="text-xs text-muted-foreground" data-testid="text-copyright">
-              {currentYear} Layer Zero. All rights reserved.
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+              <span className="text-sm font-medium text-white tracking-wide" data-testid="text-footer-logo">
+                Layer Zero
+              </span>
+            </div>
+            <span className="text-xs text-white/40" data-testid="text-copyright">
+              © {currentYear} Layer Zero. All rights reserved.
             </span>
           </div>
           <div>
-            <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground block mb-3">Address</span>
-            <p className="text-sm text-foreground leading-relaxed" data-testid="text-address">
+            <span className="text-xs uppercase tracking-[0.2em] text-white/40 block mb-3 font-medium">Address</span>
+            <p className="text-sm text-white/65 leading-relaxed" data-testid="text-address">
               35, Defence Raya Commercial,<br />
               DHA Phase 6, Lahore
             </p>
           </div>
           <div>
-            <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground block mb-3">Contact</span>
-            <a 
-              href="mailto:contact@layer-zero.xyz" 
-              className="text-sm text-foreground hover:text-muted-foreground transition-colors"
+            <span className="text-xs uppercase tracking-[0.2em] text-white/40 block mb-3 font-medium">Contact</span>
+            <a
+              href="mailto:contact@layer-zero.xyz"
+              className="text-sm text-primary hover:brightness-125 focus-visible:outline-none focus-visible:underline transition-all duration-300"
               data-testid="link-email"
             >
               contact@layer-zero.xyz
