@@ -30,96 +30,6 @@ function FadeInSection({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
-function WarmLightBand({ variant = "wide", flip = false }: { variant?: "wide" | "narrow" | "hero"; flip?: boolean }) {
-  if (variant === "hero") {
-    return (
-      <div className="w-full py-4" data-testid="visual-light-hero">
-        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" className="w-full h-[100px] md:h-[160px] lg:h-[200px]" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="heroLightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="hsl(20 10% 7%)" stopOpacity="1" />
-              <stop offset="15%" stopColor="hsl(17 82% 53%)" stopOpacity="0.15" />
-              <stop offset="35%" stopColor="hsl(17 82% 53%)" stopOpacity="0.4" />
-              <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.5" />
-              <stop offset="65%" stopColor="hsl(25 70% 45%)" stopOpacity="0.35" />
-              <stop offset="85%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
-              <stop offset="100%" stopColor="hsl(20 10% 7%)" stopOpacity="1" />
-            </linearGradient>
-            <radialGradient id="heroGlow" cx="50%" cy="40%" r="50%">
-              <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0.6" />
-              <stop offset="40%" stopColor="hsl(17 82% 53%)" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-            </radialGradient>
-            <filter id="heroSoftBlur">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
-            </filter>
-            <filter id="heroEdgeBlur">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
-            </filter>
-          </defs>
-          <rect x="0" y="60" width="1440" height="80" fill="url(#heroLightGrad)" filter="url(#heroSoftBlur)" />
-          <ellipse cx="720" cy="100" rx="500" ry="60" fill="url(#heroGlow)" filter="url(#heroSoftBlur)" />
-          <path d="M0,100 C200,70 400,110 720,80 C1040,50 1240,90 1440,100" stroke="hsl(17 82% 53%)" strokeOpacity="0.5" strokeWidth="2" fill="none" filter="url(#heroEdgeBlur)" />
-          <path d="M0,105 C300,85 500,120 720,90 C940,60 1140,95 1440,105" stroke="hsl(25 70% 50%)" strokeOpacity="0.25" strokeWidth="1.5" fill="none" filter="url(#heroEdgeBlur)" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (variant === "narrow") {
-    return (
-      <div className="w-full py-2" data-testid="visual-light-narrow">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className={`w-full h-[40px] md:h-[60px] ${flip ? "rotate-180" : ""}`} xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id={`narrowGrad${flip ? "F" : ""}`} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-              <stop offset="20%" stopColor="hsl(17 82% 53%)" stopOpacity="0.08" />
-              <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.2" />
-              <stop offset="80%" stopColor="hsl(17 82% 53%)" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-            </linearGradient>
-            <filter id={`narrowBlur${flip ? "F" : ""}`}>
-              <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
-            </filter>
-          </defs>
-          <path d={`M0,50 C240,30 480,60 720,35 C960,10 1200,45 1440,40`} stroke="hsl(17 82% 53%)" strokeOpacity="0.3" strokeWidth="1.5" fill="none" filter={`url(#narrowBlur${flip ? "F" : ""})`} />
-          <rect x="0" y="35" width="1440" height="12" fill={`url(#narrowGrad${flip ? "F" : ""})`} filter={`url(#narrowBlur${flip ? "F" : ""})`} />
-        </svg>
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-full py-3" data-testid="visual-light-wide">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={`w-full h-[60px] md:h-[90px] lg:h-[120px] ${flip ? "rotate-180" : ""}`} xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id={`wideGrad${flip ? "F" : ""}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-            <stop offset="20%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
-            <stop offset="45%" stopColor="hsl(17 82% 53%)" stopOpacity="0.3" />
-            <stop offset="55%" stopColor="hsl(25 70% 50%)" stopOpacity="0.25" />
-            <stop offset="80%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-          </linearGradient>
-          <radialGradient id={`wideGlow${flip ? "F" : ""}`} cx="50%" cy="50%" r="40%">
-            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
-          </radialGradient>
-          <filter id={`wideBlur${flip ? "F" : ""}`}>
-            <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
-          </filter>
-          <filter id={`wideEdge${flip ? "F" : ""}`}>
-            <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
-          </filter>
-        </defs>
-        <rect x="100" y="40" width="1240" height="40" fill={`url(#wideGrad${flip ? "F" : ""})`} filter={`url(#wideBlur${flip ? "F" : ""})`} />
-        <ellipse cx="720" cy="60" rx="400" ry="35" fill={`url(#wideGlow${flip ? "F" : ""})`} filter={`url(#wideBlur${flip ? "F" : ""})`} />
-        <path d={`M0,60 C200,40 500,75 720,50 C940,25 1240,55 1440,60`} stroke="hsl(17 82% 53%)" strokeOpacity="0.35" strokeWidth="1.5" fill="none" filter={`url(#wideEdge${flip ? "F" : ""})`} />
-      </svg>
-    </div>
-  );
-}
-
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -480,13 +390,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <WarmLightBand variant="hero" />
         <WhyWeExist />
-        <WarmLightBand variant="wide" />
         <WhoWeWorkWith />
-        <WarmLightBand variant="narrow" />
         <WhatWeDo />
-        <WarmLightBand variant="wide" flip />
         <ClosingSection />
       </main>
       <Footer />
