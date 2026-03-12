@@ -30,6 +30,69 @@ function FadeInSection({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
+function HeroWaves() {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <svg
+        className="absolute bottom-0 left-0 w-full h-[60%] md:h-[70%]"
+        viewBox="0 0 1440 600"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+            <stop offset="30%" stopColor="hsl(17 82% 53%)" stopOpacity="0.06" />
+            <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.1" />
+            <stop offset="70%" stopColor="hsl(17 82% 53%)" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+            <stop offset="20%" stopColor="hsl(17 82% 53%)" stopOpacity="0.04" />
+            <stop offset="50%" stopColor="hsl(17 82% 53%)" stopOpacity="0.08" />
+            <stop offset="80%" stopColor="hsl(17 82% 53%)" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="waveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+            <stop offset="40%" stopColor="hsl(17 82% 53%)" stopOpacity="0.03" />
+            <stop offset="60%" stopColor="hsl(17 82% 53%)" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="hsl(17 82% 53%)" stopOpacity="0" />
+          </linearGradient>
+          <filter id="waveBlur">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
+          </filter>
+        </defs>
+        <g style={{ animation: "wave-flow 8s ease-in-out infinite" }}>
+          <path
+            d="M0,350 C120,280 240,320 360,300 C480,280 600,240 720,260 C840,280 960,340 1080,310 C1200,280 1320,250 1440,280 L1440,600 L0,600 Z"
+            fill="url(#waveGrad1)"
+            filter="url(#waveBlur)"
+          />
+        </g>
+        <g style={{ animation: "wave-flow-alt 10s ease-in-out infinite" }}>
+          <path
+            d="M0,380 C180,340 300,400 480,370 C660,340 780,300 960,330 C1140,360 1260,400 1440,360 L1440,600 L0,600 Z"
+            fill="url(#waveGrad2)"
+            filter="url(#waveBlur)"
+          />
+        </g>
+        <g style={{ animation: "wave-flow 12s ease-in-out infinite" }}>
+          <path
+            d="M0,420 C200,400 400,440 600,410 C800,380 1000,420 1200,400 C1300,390 1380,410 1440,400 L1440,600 L0,600 Z"
+            fill="url(#waveGrad3)"
+          />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function GradientDivider() {
+  return <div className="gradient-divider" aria-hidden="true" />;
+}
+
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -79,7 +142,10 @@ function Hero() {
   return (
     <section className="min-h-screen flex items-center relative overflow-hidden" data-testid="section-hero">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] via-transparent to-transparent" />
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/[0.04] rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4" />
+      <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full blur-[160px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.1) 0%, transparent 70%)", animation: "glow-pulse 6s ease-in-out infinite, glow-drift 15s ease-in-out infinite" }} aria-hidden="true" />
+      <div className="absolute top-0 right-0 w-[700px] h-[700px] rounded-full blur-[180px] -translate-y-1/3 translate-x-1/4 pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.07) 0%, transparent 60%)", animation: "glow-pulse 8s ease-in-out infinite 2s" }} aria-hidden="true" />
+      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full blur-[140px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.06) 0%, transparent 70%)", animation: "glow-pulse 7s ease-in-out infinite 1s" }} aria-hidden="true" />
+      <HeroWaves />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-32 md:py-40 lg:py-48 relative z-10">
         <FadeInSection>
           <div className="max-w-4xl">
@@ -120,6 +186,7 @@ function WhyWeExist() {
 
   return (
     <section id="why" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-why">
+      <div className="absolute inset-0 dot-grid-pattern opacity-40" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
@@ -139,7 +206,7 @@ function WhyWeExist() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
             {problems.map((problem, index) => (
               <FadeInSection key={problem.text} delay={0.15 + index * 0.06}>
-                <div className="group p-6 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/20 transition-all duration-300" data-testid={`problem-${index}`}>
+                <div className="card-glow group p-6 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/20 transition-all duration-300" data-testid={`problem-${index}`}>
                   <div className="flex items-start gap-4">
                     <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0 mt-0.5">
                       <problem.icon className="w-5 h-5" />
@@ -208,8 +275,9 @@ function WhoWeWorkWith() {
   ];
 
   return (
-    <section id="who" className="py-24 md:py-32 lg:py-40" data-testid="section-who">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+    <section id="who" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-who">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[200px] pointer-events-none" style={{ background: "radial-gradient(circle, hsl(17 82% 53% / 0.05) 0%, transparent 70%)" }} aria-hidden="true" />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
           <div className="flex items-center gap-3 mb-16">
             <div className="h-[2px] w-8 bg-primary" />
@@ -221,7 +289,7 @@ function WhoWeWorkWith() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {audiences.map((audience, index) => (
             <FadeInSection key={audience.title} delay={index * 0.1}>
-              <div className="group h-full p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500" data-testid={`audience-${index}`}>
+              <div className="card-glow group h-full p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500" data-testid={`audience-${index}`}>
                 <div className="p-3 rounded-lg bg-primary/10 text-primary w-fit mb-6">
                   <audience.icon className="w-6 h-6" />
                 </div>
@@ -281,6 +349,7 @@ function WhatWeDo() {
 
   return (
     <section id="what" className="py-24 md:py-32 lg:py-40 relative" data-testid="section-what">
+      <div className="absolute inset-0 dot-grid-pattern opacity-30" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.01] to-transparent" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
@@ -294,7 +363,7 @@ function WhatWeDo() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map((service, index) => (
             <FadeInSection key={service.title} delay={index * 0.08}>
-              <div className="group relative p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500 overflow-hidden" data-testid={`service-${index}`}>
+              <div className="card-glow group relative p-8 rounded-xl border border-white/[0.06] bg-white/[0.02] hover:border-primary/20 transition-all duration-500 overflow-hidden" data-testid={`service-${index}`}>
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/60 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="flex items-start gap-5">
                   <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0">
@@ -322,6 +391,7 @@ function ClosingSection() {
   return (
     <section className="py-24 md:py-32 lg:py-40 relative" data-testid="section-closing">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.02] to-transparent" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] rounded-full blur-[200px] pointer-events-none" style={{ background: "radial-gradient(ellipse, hsl(17 82% 53% / 0.06) 0%, transparent 70%)", animation: "glow-pulse 8s ease-in-out infinite" }} aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
           <div className="max-w-4xl mx-auto text-center">
@@ -394,9 +464,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <GradientDivider />
         <WhyWeExist />
+        <GradientDivider />
         <WhoWeWorkWith />
+        <GradientDivider />
         <WhatWeDo />
+        <GradientDivider />
         <ClosingSection />
       </main>
       <Footer />
