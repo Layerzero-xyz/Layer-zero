@@ -90,11 +90,6 @@
 }
 
 @layer components {
-  .dot-grid-pattern {
-    background-image: radial-gradient(circle, hsl(17 82% 53% / 0.08) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-
   .gradient-divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, hsl(17 82% 53% / 0.3) 20%, hsl(17 82% 53% / 0.5) 50%, hsl(17 82% 53% / 0.3) 80%, transparent);
@@ -142,6 +137,26 @@
   0%, 100% { transform: translate(0, 0) scale(1); }
   33% { transform: translate(30px, -20px) scale(1.05); }
   66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); transform-origin: center; }
+  to { transform: rotate(360deg); transform-origin: center; }
+}
+
+@keyframes spin-slow-reverse {
+  from { transform: rotate(360deg); transform-origin: center; }
+  to { transform: rotate(0deg); transform-origin: center; }
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.3; r: inherit; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes line-draw {
+  0%, 100% { stroke-opacity: 0.1; }
+  50% { stroke-opacity: 0.3; }
 }
 
 @layer utilities {
