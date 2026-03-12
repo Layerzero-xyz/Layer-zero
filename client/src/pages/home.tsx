@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation, AnimatePresence } from "framer-motion";
-import { ArrowRight, Globe, Shield, Building2, Scale, Users, BookOpen, Layers, ChevronRight, Menu, X, Clock, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Globe, Shield, Building2, Scale, Users, BookOpen, Layers, ChevronRight, Menu, X, Clock, ArrowUpRight, GraduationCap } from "lucide-react";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -136,10 +136,11 @@ function Hero() {
 
 function WhyWeExist() {
   const problems = [
-    { text: "Exchanges struggle to localise responsibly.", icon: Globe },
-    { text: "Regulators face capacity and communication gaps.", icon: Shield },
-    { text: "Institutions lack sector-specific expertise.", icon: Building2 },
-    { text: "Ecosystems grow without structure.", icon: Layers }
+    { text: "Companies struggling to localize responsibly", icon: Globe },
+    { text: "Regulators facing capacity and communication gaps", icon: Shield },
+    { text: "Institutions lacking sector-specific expertise", icon: Building2 },
+    { text: "Ecosystems growing without structure", icon: Layers },
+    { text: "Limited platforms for education and industry collaboration", icon: GraduationCap }
   ];
 
   return (
@@ -158,7 +159,10 @@ function WhyWeExist() {
           <div className="lg:col-span-5">
             <FadeInSection delay={0.1}>
               <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.25] text-white lg:sticky lg:top-32" data-testid="text-why-intro">
-                Emerging technology markets fail when participants, regulators, and institutions move in isolation.
+                Emerging technology sectors often grow without coordination between builders, regulators, and institutions.
+              </p>
+              <p className="text-base md:text-lg text-white/60 mt-6 lg:sticky lg:top-32" data-testid="text-why-challenges">
+                This creates challenges such as:
               </p>
             </FadeInSection>
           </div>
@@ -198,7 +202,7 @@ function WhyWeExist() {
             <div className="absolute -left-4 md:-left-6 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-primary/50 to-primary/10" />
             <div className="pl-6 md:pl-10">
               <p className="text-base md:text-lg lg:text-xl text-white/65 leading-relaxed" data-testid="text-why-conclusion">
-                Layer Zero exists to close these gaps by working across the full system, enabling emerging technologies to develop within credible, well-governed, and locally grounded frameworks.
+                Layer Zero works across these stakeholders to help build well-governed and sustainable technology ecosystems.
               </p>
             </div>
           </div>
