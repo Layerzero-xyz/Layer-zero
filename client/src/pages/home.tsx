@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation, AnimatePresence } from "framer-motion";
-import { ArrowRight, Globe, Shield, Building2, Scale, Users, BookOpen, Layers, ChevronRight, Menu, X } from "lucide-react";
+import { ArrowRight, Globe, Shield, Building2, Scale, Users, BookOpen, Layers, ChevronRight, Menu, X, Clock, ArrowUpRight } from "lucide-react";
 
 function FadeInSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef(null);
@@ -396,7 +396,7 @@ function WhatWeDo() {
                       <h3 className="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight group-hover:text-white transition-colors">
                         {service.title}
                       </h3>
-                      <p className="text-sm md:text-base text-white/55 leading-relaxed max-w-xl group-hover:text-white/65 transition-colors duration-300">
+                      <p className={`text-sm md:text-base text-white/55 leading-relaxed max-w-xl group-hover:text-white/65 transition-colors duration-300 ${!isEven ? "md:ml-auto" : ""}`}>
                         {service.description}
                       </p>
                     </div>
@@ -406,6 +406,87 @@ function WhatWeDo() {
             );
           })}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function InsightsSection() {
+  const article = {
+    category: "Policy & Regulation",
+    title: "Why Pakistan Needs a Deliberate Approach to Digital Asset Regulation",
+    date: "March 2026",
+    readTime: "8 min read",
+    excerpt: "As global markets mature their regulatory frameworks for digital assets, Pakistan stands at a critical juncture. The question is not whether regulation will come, but whether it will be shaped proactively — through informed dialogue between market participants, regulators, and institutions — or reactively, in response to crises that could have been anticipated. Layer Zero was founded on the conviction that emerging technology sectors develop best when all stakeholders move in coordination. In Pakistan, this means building bridges between international exchanges seeking compliant market entry, regulators navigating unfamiliar territory, and institutions that need sector-specific expertise to make informed decisions. The path forward requires neither uncritical adoption nor blanket restriction. It requires credible frameworks that balance innovation with public interest, and partners who understand both the technology and the institutional landscape.",
+    author: "Layer Zero",
+  };
+
+  return (
+    <section className="py-24 md:py-32 lg:py-40 relative" data-testid="section-insights">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
+        <FadeInSection>
+          <div className="flex items-center justify-between mb-16 md:mb-20">
+            <div className="flex items-center gap-3">
+              <div className="h-[2px] w-8 bg-primary" />
+              <h2 className="text-xs uppercase tracking-[0.25em] text-primary font-medium" data-testid="text-insights-label">
+                Insights
+              </h2>
+            </div>
+          </div>
+        </FadeInSection>
+
+        <FadeInSection delay={0.1}>
+          <article className="group relative" data-testid="blog-post-0">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+              <div className="lg:col-span-4 relative">
+                <div className="lg:sticky lg:top-32 p-8 md:p-10 lg:p-12 rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none border border-white/[0.06] bg-white/[0.03] h-full flex flex-col justify-between">
+                  <div>
+                    <span className="inline-block text-[10px] uppercase tracking-[0.2em] text-primary font-semibold px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-8" data-testid="text-blog-category">
+                      {article.category}
+                    </span>
+                    <h3 className="text-xl md:text-2xl lg:text-[1.75rem] font-medium text-white leading-snug tracking-tight mb-6" data-testid="text-blog-title">
+                      {article.title}
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-4 text-white/40">
+                    <span className="text-xs font-medium" data-testid="text-blog-date">{article.date}</span>
+                    <div className="w-1 h-1 rounded-full bg-white/20" />
+                    <div className="flex items-center gap-1.5">
+                      <Clock className="w-3 h-3" />
+                      <span className="text-xs" data-testid="text-blog-readtime">{article.readTime}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-8">
+                <div className="p-8 md:p-10 lg:p-12 lg:pl-16 rounded-b-2xl lg:rounded-r-2xl lg:rounded-bl-none border border-white/[0.06] border-t-0 lg:border-t lg:border-l-0 bg-white/[0.01] h-full flex flex-col justify-between">
+                  <div>
+                    <p className="text-sm md:text-base text-white/55 leading-[1.8] mb-8" data-testid="text-blog-excerpt">
+                      {article.excerpt}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-6 border-t border-white/[0.06]">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                        <span className="text-[10px] font-semibold text-primary">LZ</span>
+                      </div>
+                      <span className="text-xs text-white/50 font-medium" data-testid="text-blog-author">{article.author}</span>
+                    </div>
+                    <a
+                      href="#"
+                      className="group/link inline-flex items-center gap-2 text-sm text-primary hover:brightness-125 focus-visible:outline-none focus-visible:underline transition-all duration-300"
+                      data-testid="link-read-more"
+                    >
+                      Read article
+                      <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </FadeInSection>
       </div>
     </section>
   );
@@ -495,6 +576,8 @@ export default function Home() {
         <WhoWeWorkWith />
         <SectionDivider />
         <WhatWeDo />
+        <SectionDivider />
+        <InsightsSection />
         <SectionDivider />
         <ClosingSection />
       </main>
