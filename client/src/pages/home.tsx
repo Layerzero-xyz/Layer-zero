@@ -268,7 +268,7 @@ function WhoWeWorkWith() {
                 >
                   <button
                     type="button"
-                    onClick={() => setActiveIndex(isActive ? -1 : index)}
+                    onClick={() => setActiveIndex(index)}
                     className="w-full text-left py-6 md:py-8 flex items-center gap-5 md:gap-8 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg"
                     data-testid={`button-audience-${index}`}
                     aria-expanded={isActive}
