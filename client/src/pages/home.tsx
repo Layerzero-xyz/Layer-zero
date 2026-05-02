@@ -426,11 +426,12 @@ function WhatWeDo() {
 function InsightsSection() {
   const article = {
     category: "Policy & Regulation",
-    title: "Why Pakistan Needs a Deliberate Approach to Digital Asset Regulation",
-    date: "March 2026",
-    readTime: "8 min read",
-    excerpt: "As global markets mature their regulatory frameworks for digital assets, Pakistan stands at a critical juncture. The question is not whether regulation will come, but whether it will be shaped proactively — through informed dialogue between market participants, regulators, and institutions — or reactively, in response to crises that could have been anticipated. Layer Zero was founded on the conviction that emerging technology sectors develop best when all stakeholders move in coordination. In Pakistan, this means building bridges between international exchanges seeking compliant market entry, regulators navigating unfamiliar territory, and institutions that need sector-specific expertise to make informed decisions. The path forward requires neither uncritical adoption nor blanket restriction. It requires credible frameworks that balance innovation with public interest, and partners who understand both the technology and the institutional landscape.",
+    title: "Pakistan Passes the Virtual Assets Act 2026",
+    date: "6th March 2026",
+    readTime: "9 min read",
+    excerpt: "Pakistan's new law turns PVARA into a permanent regulator with license, enforcement, and AML powers. Here's what changed, what still needs rules, and what firms should do now.",
     author: "Layer Zero",
+    href: "/blog/pakistan-virtual-assets-act-2026",
   };
 
   return (
@@ -449,6 +450,7 @@ function InsightsSection() {
 
         <FadeInSection delay={0.1}>
           <article className="group relative" data-testid="blog-post-0">
+            <a href={article.href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl transition-shadow duration-300" data-testid="link-blog-card">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
               <div className="lg:col-span-4 relative">
                 <div className="lg:sticky lg:top-32 p-8 md:p-10 lg:p-12 rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none border border-black/[0.06] bg-black/[0.03] h-full flex flex-col justify-between">
@@ -485,18 +487,15 @@ function InsightsSection() {
                       </div>
                       <span className="text-xs text-black/50 font-medium" data-testid="text-blog-author">{article.author}</span>
                     </div>
-                    <a
-                      href="#"
-                      className="group/link inline-flex items-center gap-2 text-sm text-primary hover:brightness-125 focus-visible:outline-none focus-visible:underline transition-all duration-300"
-                      data-testid="link-read-more"
-                    >
+                    <span className="group/link inline-flex items-center gap-2 text-sm text-primary hover:brightness-125 focus-visible:outline-none focus-visible:underline transition-all duration-300" data-testid="text-read-more">
                       Read article
                       <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-                    </a>
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
+            </a>
           </article>
         </FadeInSection>
       </div>

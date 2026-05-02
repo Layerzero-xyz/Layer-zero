@@ -4,12 +4,14 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
+import BlogPakistanVirtualAssetsAct2026 from "@/pages/blog-pakistan-virtual-assets-act-2026";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/blog/pakistan-virtual-assets-act-2026" component={BlogPakistanVirtualAssetsAct2026} />
       <Route component={NotFound} />
     </Switch>
   );
