@@ -426,13 +426,13 @@ function WhatWeDo() {
 function InsightsSection() {
   const articles = [
     {
-    category: "Policy & Regulation",
-    title: "Pakistan Passes the Virtual Assets Act 2026",
-    date: "6th March 2026",
-    readTime: "9 min read",
-    excerpt: "Pakistan's new law turns PVARA into a permanent regulator with license, enforcement, and AML powers. Here's what changed, what still needs rules, and what firms should do now.",
-    author: "Layer Zero",
-    href: "/blog/pakistan-virtual-assets-act-2026",
+      category: "Policy & Regulation",
+      title: "SBP Issues Circular No. 10: The Banking Ban Is Lifted. Here Is Exactly What That Means.",
+      date: "15th April 2026",
+      readTime: "10 min read",
+      excerpt: "SBP's Circular No. 10 lifts the banking ban for licensed VASPs, adds strict account rules, and makes the banking framework commercially viable once licensing begins.",
+      author: "Layer Zero",
+      href: "/blog/sbp-circular-10-banking-ban-lifted-2026",
     },
     {
       category: "Policy & Regulation",
@@ -442,6 +442,15 @@ function InsightsSection() {
       excerpt: "Pakistan's sandbox is the first supervised entry point for virtual asset firms. Here's what it covers, who can apply, and why the new transition rules matter.",
       author: "Layer Zero",
       href: "/blog/pvara-opens-regulatory-sandbox-2026",
+    },
+    {
+      category: "Policy & Regulation",
+      title: "Pakistan Passes the Virtual Assets Act 2026",
+      date: "6th March 2026",
+      readTime: "9 min read",
+      excerpt: "Pakistan's new law turns PVARA into a permanent regulator with license, enforcement, and AML powers. Here's what changed, what still needs rules, and what firms should do now.",
+      author: "Layer Zero",
+      href: "/blog/pakistan-virtual-assets-act-2026",
     }
   ];
 
