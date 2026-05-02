@@ -424,7 +424,8 @@ function WhatWeDo() {
 }
 
 function InsightsSection() {
-  const article = {
+  const articles = [
+    {
     category: "Policy & Regulation",
     title: "Pakistan Passes the Virtual Assets Act 2026",
     date: "6th March 2026",
@@ -432,7 +433,17 @@ function InsightsSection() {
     excerpt: "Pakistan's new law turns PVARA into a permanent regulator with license, enforcement, and AML powers. Here's what changed, what still needs rules, and what firms should do now.",
     author: "Layer Zero",
     href: "/blog/pakistan-virtual-assets-act-2026",
-  };
+    },
+    {
+      category: "Policy & Regulation",
+      title: "PVARA Opens Its Regulatory Sandbox",
+      date: "7th April 2026",
+      readTime: "8 min read",
+      excerpt: "Pakistan's sandbox is the first supervised entry point for virtual asset firms. Here's what it covers, who can apply, and why the new transition rules matter.",
+      author: "Layer Zero",
+      href: "/blog/pvara-opens-regulatory-sandbox-2026",
+    }
+  ];
 
   return (
     <section className="py-24 md:py-32 lg:py-40 relative" data-testid="section-insights">
@@ -448,56 +459,43 @@ function InsightsSection() {
           </div>
         </FadeInSection>
 
-        <FadeInSection delay={0.1}>
-          <article className="group relative" data-testid="blog-post-0">
-            <a href={article.href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl transition-shadow duration-300" data-testid="link-blog-card">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-              <div className="lg:col-span-4 relative">
-                <div className="lg:sticky lg:top-32 p-8 md:p-10 lg:p-12 rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none border border-black/[0.06] bg-black/[0.03] h-full flex flex-col justify-between">
-                  <div>
-                    <span className="inline-block text-[10px] uppercase tracking-[0.2em] text-primary font-semibold px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-8" data-testid="text-blog-category">
-                      {article.category}
-                    </span>
-                    <h3 className="text-xl md:text-2xl lg:text-[1.75rem] font-medium text-black leading-snug tracking-tight mb-6" data-testid="text-blog-title">
-                      {article.title}
-                    </h3>
-                  </div>
-                  <div className="flex items-center gap-4 text-black/40">
-                    <span className="text-xs font-medium" data-testid="text-blog-date">{article.date}</span>
-                    <div className="w-1 h-1 rounded-full bg-black/20" />
-                    <div className="flex items-center gap-1.5">
-                      <Clock className="w-3 h-3" />
-                      <span className="text-xs" data-testid="text-blog-readtime">{article.readTime}</span>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {articles.map((article, index) => (
+            <FadeInSection key={article.title} delay={0.1 + index * 0.08}>
+              <article className="group relative h-full" data-testid={`blog-post-${index}`}>
+                <a href={article.href} className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl transition-shadow duration-300" data-testid={`link-blog-card-${index}`}>
+                  <div className="h-full rounded-2xl border border-black/[0.06] bg-black/[0.02] p-8 md:p-10 flex flex-col justify-between">
+                    <div>
+                      <span className="inline-block text-[10px] uppercase tracking-[0.2em] text-primary font-semibold px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-6" data-testid={`text-blog-category-${index}`}>
+                        {article.category}
+                      </span>
+                      <h3 className="text-xl md:text-2xl font-medium text-black leading-snug tracking-tight mb-4" data-testid={`text-blog-title-${index}`}>
+                        {article.title}
+                      </h3>
+                      <p className="text-sm md:text-base text-black/55 leading-[1.8] mb-6" data-testid={`text-blog-excerpt-${index}`}>
+                        {article.excerpt}
+                      </p>
                     </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-8">
-                <div className="p-8 md:p-10 lg:p-12 lg:pl-16 rounded-b-2xl lg:rounded-r-2xl lg:rounded-bl-none border border-black/[0.06] border-t-0 lg:border-t lg:border-l-0 bg-black/[0.01] h-full flex flex-col justify-between">
-                  <div>
-                    <p className="text-sm md:text-base text-black/55 leading-[1.8] mb-8" data-testid="text-blog-excerpt">
-                      {article.excerpt}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between pt-6 border-t border-black/[0.06]">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                        <span className="text-[10px] font-semibold text-primary">LZ</span>
+                    <div className="flex items-center justify-between pt-6 border-t border-black/[0.06]">
+                      <div className="flex items-center gap-3 text-black/45">
+                        <span className="text-xs font-medium" data-testid={`text-blog-date-${index}`}>{article.date}</span>
+                        <div className="w-1 h-1 rounded-full bg-black/20" />
+                        <div className="flex items-center gap-1.5">
+                          <Clock className="w-3 h-3" />
+                          <span className="text-xs" data-testid={`text-blog-readtime-${index}`}>{article.readTime}</span>
+                        </div>
                       </div>
-                      <span className="text-xs text-black/50 font-medium" data-testid="text-blog-author">{article.author}</span>
+                      <span className="inline-flex items-center gap-2 text-sm text-primary" data-testid={`text-read-more-${index}`}>
+                        Read article
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
                     </div>
-                    <span className="group/link inline-flex items-center gap-2 text-sm text-primary hover:brightness-125 focus-visible:outline-none focus-visible:underline transition-all duration-300" data-testid="text-read-more">
-                      Read article
-                      <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-                    </span>
                   </div>
-                </div>
-              </div>
-            </div>
-            </a>
-          </article>
-        </FadeInSection>
+                </a>
+              </article>
+            </FadeInSection>
+          ))}
+        </div>
       </div>
     </section>
   );
