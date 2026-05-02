@@ -34,9 +34,9 @@ function SectionDivider() {
   return (
     <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
       <div className="flex items-center gap-4">
-        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent" />
         <div className="w-1 h-1 rounded-full bg-primary/40" />
-        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent" />
       </div>
     </div>
   );
@@ -46,17 +46,17 @@ function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-white/[0.06]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-black/[0.06]">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <div className="flex items-center justify-end h-16 md:h-20">
           <nav className="hidden md:flex items-center gap-10">
-            <a href="#why" className="text-[13px] tracking-wide text-white/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-why">Why We Exist</a>
-            <a href="#who" className="text-[13px] tracking-wide text-white/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-who">Who We Work With</a>
-            <a href="#what" className="text-[13px] tracking-wide text-white/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-what">What We Do</a>
+            <a href="#why" className="text-[13px] tracking-wide text-black/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-why">Why We Exist</a>
+            <a href="#who" className="text-[13px] tracking-wide text-black/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-who">Who We Work With</a>
+            <a href="#what" className="text-[13px] tracking-wide text-black/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-what">What We Do</a>
             <a href="mailto:contact@layer-zero.xyz" className="text-[13px] tracking-wide px-5 py-2 rounded-full border border-primary/40 text-primary hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 transition-all duration-300" data-testid="link-contact-nav">Contact</a>
           </nav>
           <button
-            className="md:hidden p-2 text-white/60 hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg transition-colors"
+            className="md:hidden p-2 text-black/60 hover:text-black focus-visible:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             data-testid="button-mobile-menu"
@@ -72,12 +72,12 @@ function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden border-t border-white/[0.06] bg-background/95 backdrop-blur-md overflow-hidden"
+            className="md:hidden border-t border-black/[0.06] bg-background/95 backdrop-blur-md overflow-hidden"
           >
             <div className="px-6 py-6 flex flex-col gap-4">
-              <a href="#why" onClick={() => setMobileOpen(false)} className="text-sm text-white/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-why-mobile">Why We Exist</a>
-              <a href="#who" onClick={() => setMobileOpen(false)} className="text-sm text-white/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-who-mobile">Who We Work With</a>
-              <a href="#what" onClick={() => setMobileOpen(false)} className="text-sm text-white/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-what-mobile">What We Do</a>
+              <a href="#why" onClick={() => setMobileOpen(false)} className="text-sm text-black/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-why-mobile">Why We Exist</a>
+              <a href="#who" onClick={() => setMobileOpen(false)} className="text-sm text-black/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-who-mobile">Who We Work With</a>
+              <a href="#what" onClick={() => setMobileOpen(false)} className="text-sm text-black/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-what-mobile">What We Do</a>
               <a href="mailto:contact@layer-zero.xyz" className="text-sm text-primary hover:brightness-110 focus-visible:outline-none focus-visible:underline transition-colors" data-testid="link-contact-mobile">Contact</a>
             </div>
           </motion.div>
@@ -92,7 +92,7 @@ function Hero() {
     <section className="min-h-screen flex items-center relative overflow-hidden" data-testid="section-hero">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] via-transparent to-transparent" />
       <div className="absolute top-1/2 -right-20 md:right-0 -translate-y-1/2 select-none pointer-events-none" aria-hidden="true">
-        <span className="text-[12rem] sm:text-[16rem] md:text-[22rem] lg:text-[28rem] font-extralight tracking-tighter text-white/[0.02] leading-none">
+        <span className="text-[12rem] sm:text-[16rem] md:text-[22rem] lg:text-[28rem] font-extralight tracking-tighter text-black/[0.03] leading-none">
           LZ
         </span>
       </div>
@@ -103,26 +103,26 @@ function Hero() {
               <div className="h-[2px] w-12 bg-primary" />
               <span className="text-primary text-xs uppercase tracking-[0.25em] font-medium">Layer Zero</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-light leading-[1.08] tracking-tight text-white" data-testid="text-hero-headline">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-light leading-[1.08] tracking-tight text-black" data-testid="text-hero-headline">
               Building credible pathways for emerging technologies in Pakistan
             </h1>
             <div className="mt-8 md:mt-10 max-w-3xl space-y-4" data-testid="text-hero-subtext">
-              <p className="text-base md:text-lg text-white/60 leading-relaxed">
+              <p className="text-base md:text-lg text-black/60 leading-relaxed">
                 Layer Zero is a Pakistan-based initiative focused on the responsible growth of blockchain, Web3, and digital asset ecosystems.
               </p>
-              <p className="text-base md:text-lg text-white/60 leading-relaxed">
+              <p className="text-base md:text-lg text-black/60 leading-relaxed">
                 We work with companies, regulators, universities, and institutions to align innovation with regulatory clarity, ecosystem development, and long-term public value.
               </p>
-              <p className="text-base md:text-lg text-white/60 leading-relaxed">
+              <p className="text-base md:text-lg text-black/60 leading-relaxed">
                 Through education, partnerships, ecosystem programs, and regulatory engagement, Layer Zero helps emerging technologies develop within credible and sustainable frameworks.
               </p>
             </div>
             <div className="mt-10 flex items-center gap-6">
-              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-white text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-get-in-touch">
+              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-black text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-get-in-touch">
                 Get in touch
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
-              <a href="#why" className="group inline-flex items-center gap-2 text-sm text-white/50 hover:text-white/80 focus-visible:text-white/80 focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-learn-more">
+              <a href="#why" className="group inline-flex items-center gap-2 text-sm text-black/50 hover:text-black/80 focus-visible:text-black/80 focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-learn-more">
                 Learn more
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
@@ -158,10 +158,10 @@ function WhyWeExist() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-20">
           <div className="lg:col-span-5">
             <FadeInSection delay={0.1}>
-              <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.25] text-white lg:sticky lg:top-32" data-testid="text-why-intro">
+              <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-[1.25] text-black lg:sticky lg:top-32" data-testid="text-why-intro">
                 Emerging technology sectors often grow without coordination between builders, regulators, and institutions.
               </p>
-              <p className="text-base md:text-lg text-white/60 mt-6 lg:sticky lg:top-32" data-testid="text-why-challenges">
+              <p className="text-base md:text-lg text-black/60 mt-6 lg:sticky lg:top-32" data-testid="text-why-challenges">
                 This creates challenges such as:
               </p>
             </FadeInSection>
@@ -182,13 +182,13 @@ function WhyWeExist() {
                         <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0 mt-0.5 group-hover:bg-primary/15 transition-colors duration-300">
                           <problem.icon className="w-5 h-5" />
                         </div>
-                        <p className="text-[15px] md:text-base text-white/70 leading-relaxed group-hover:text-white/90 transition-colors duration-300">
+                        <p className="text-[15px] md:text-base text-black/70 leading-relaxed group-hover:text-black/90 transition-colors duration-300">
                           {problem.text}
                         </p>
                       </div>
                     </div>
                     {index < problems.length - 1 && (
-                      <div className="h-px bg-white/[0.04] md:ml-12" />
+                      <div className="h-px bg-black/[0.04] md:ml-12" />
                     )}
                   </FadeInSection>
                 ))}
@@ -201,7 +201,7 @@ function WhyWeExist() {
           <div className="relative max-w-4xl">
             <div className="absolute -left-4 md:-left-6 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-primary/50 to-primary/10" />
             <div className="pl-6 md:pl-10">
-              <p className="text-base md:text-lg lg:text-xl text-white/65 leading-relaxed" data-testid="text-why-conclusion">
+              <p className="text-base md:text-lg lg:text-xl text-black/65 leading-relaxed" data-testid="text-why-conclusion">
                 Layer Zero works across these stakeholders to help build well-governed and sustainable technology ecosystems.
               </p>
             </div>
@@ -268,14 +268,14 @@ function WhoWeWorkWith() {
           </div>
         </FadeInSection>
 
-        <div className="border-t border-white/[0.06]">
+        <div className="border-t border-black/[0.06]">
           {audiences.map((audience, index) => {
             const isActive = activeIndex === index;
             const Icon = audience.icon;
             return (
               <FadeInSection key={audience.title} delay={0.1 + index * 0.08}>
                 <div
-                  className="border-b border-white/[0.06]"
+                  className="border-b border-black/[0.06]"
                   data-testid={`audience-${index}`}
                 >
                   <button
@@ -285,19 +285,19 @@ function WhoWeWorkWith() {
                     data-testid={`button-audience-${index}`}
                     aria-expanded={isActive}
                   >
-                    <div className={`p-3 rounded-lg transition-colors duration-300 shrink-0 ${isActive ? "bg-primary/15 text-primary" : "bg-white/[0.04] text-white/40 group-hover:bg-primary/10 group-hover:text-primary"}`}>
+                    <div className={`p-3 rounded-lg transition-colors duration-300 shrink-0 ${isActive ? "bg-primary/15 text-primary" : "bg-black/[0.04] text-black/40 group-hover:bg-primary/10 group-hover:text-primary"}`}>
                       <Icon className="w-6 h-6" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className={`text-lg md:text-xl font-medium tracking-tight transition-colors duration-300 ${isActive ? "text-white" : "text-white/70 group-hover:text-white"}`}>
+                      <h3 className={`text-lg md:text-xl font-medium tracking-tight transition-colors duration-300 ${isActive ? "text-black" : "text-black/70 group-hover:text-black"}`}>
                         {audience.title}
                       </h3>
-                      <p className={`text-sm mt-1 leading-relaxed transition-colors duration-300 line-clamp-1 md:line-clamp-none ${isActive ? "text-white/55" : "text-white/35 group-hover:text-white/50"}`}>
+                      <p className={`text-sm mt-1 leading-relaxed transition-colors duration-300 line-clamp-1 md:line-clamp-none ${isActive ? "text-black/55" : "text-black/35 group-hover:text-black/50"}`}>
                         {audience.description}
                       </p>
                     </div>
-                    <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${isActive ? "border-primary/40 bg-primary/10" : "border-white/[0.08] group-hover:border-primary/30"}`}>
-                      <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isActive ? "rotate-90 text-primary" : "text-white/40 group-hover:text-primary/60"}`} />
+                    <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${isActive ? "border-primary/40 bg-primary/10" : "border-black/[0.08] group-hover:border-primary/30"}`}>
+                      <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isActive ? "rotate-90 text-primary" : "text-black/40 group-hover:text-primary/60"}`} />
                     </div>
                   </button>
 
@@ -311,7 +311,7 @@ function WhoWeWorkWith() {
                         className="overflow-hidden"
                       >
                         <div className="pb-8 md:pb-10 pl-0 md:pl-[4.5rem]">
-                          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-6 md:p-8">
+                          <div className="rounded-xl border border-black/[0.06] bg-black/[0.02] p-6 md:p-8">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                               <div>
                                 <p className="text-xs uppercase tracking-[0.15em] text-primary/80 mb-5 font-medium">Our work includes</p>
@@ -319,14 +319,14 @@ function WhoWeWorkWith() {
                                   {audience.services.map((service, serviceIndex) => (
                                     <li key={serviceIndex} className="flex items-start gap-3">
                                       <div className="w-1.5 h-1.5 rounded-full border border-primary/40 mt-[0.5em] shrink-0" />
-                                      <span className="text-sm text-white/65 leading-relaxed">{service}</span>
+                                      <span className="text-sm text-black/65 leading-relaxed">{service}</span>
                                     </li>
                                   ))}
                                 </ul>
                               </div>
                               <div className="flex items-end">
-                                <div className="pt-5 lg:pt-0 lg:pl-8 lg:border-l border-t lg:border-t-0 border-white/[0.06] w-full">
-                                  <p className="text-sm text-white/50 italic leading-relaxed pt-5 lg:pt-0">
+                                <div className="pt-5 lg:pt-0 lg:pl-8 lg:border-l border-t lg:border-t-0 border-black/[0.06] w-full">
+                                  <p className="text-sm text-black/50 italic leading-relaxed pt-5 lg:pt-0">
                                     {audience.closing}
                                   </p>
                                 </div>
@@ -393,7 +393,7 @@ function WhatWeDo() {
                   data-testid={`service-${index}`}
                 >
                   {index > 0 && (
-                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-black/[0.06] to-transparent" />
                   )}
                   <div className={`flex flex-col md:flex-row items-start gap-6 md:gap-10 lg:gap-16 ${!isEven ? "md:flex-row-reverse" : ""}`}>
                     <div className="flex items-baseline gap-4 md:gap-6 shrink-0 md:w-48 lg:w-56">
@@ -405,10 +405,10 @@ function WhatWeDo() {
                       </div>
                     </div>
                     <div className={`flex-1 min-w-0 ${!isEven ? "md:text-right" : ""}`}>
-                      <h3 className="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight group-hover:text-white transition-colors">
+                      <h3 className="text-xl md:text-2xl font-medium text-black mb-3 tracking-tight group-hover:text-black transition-colors">
                         {service.title}
                       </h3>
-                      <p className={`text-sm md:text-base text-white/55 leading-relaxed max-w-xl group-hover:text-white/65 transition-colors duration-300 ${!isEven ? "md:ml-auto" : ""}`}>
+                      <p className={`text-sm md:text-base text-black/55 leading-relaxed max-w-xl group-hover:text-black/65 transition-colors duration-300 ${!isEven ? "md:ml-auto" : ""}`}>
                         {service.description}
                       </p>
                     </div>
@@ -451,18 +451,18 @@ function InsightsSection() {
           <article className="group relative" data-testid="blog-post-0">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
               <div className="lg:col-span-4 relative">
-                <div className="lg:sticky lg:top-32 p-8 md:p-10 lg:p-12 rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none border border-white/[0.06] bg-white/[0.03] h-full flex flex-col justify-between">
+                <div className="lg:sticky lg:top-32 p-8 md:p-10 lg:p-12 rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none border border-black/[0.06] bg-black/[0.03] h-full flex flex-col justify-between">
                   <div>
                     <span className="inline-block text-[10px] uppercase tracking-[0.2em] text-primary font-semibold px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-8" data-testid="text-blog-category">
                       {article.category}
                     </span>
-                    <h3 className="text-xl md:text-2xl lg:text-[1.75rem] font-medium text-white leading-snug tracking-tight mb-6" data-testid="text-blog-title">
+                    <h3 className="text-xl md:text-2xl lg:text-[1.75rem] font-medium text-black leading-snug tracking-tight mb-6" data-testid="text-blog-title">
                       {article.title}
                     </h3>
                   </div>
-                  <div className="flex items-center gap-4 text-white/40">
+                  <div className="flex items-center gap-4 text-black/40">
                     <span className="text-xs font-medium" data-testid="text-blog-date">{article.date}</span>
-                    <div className="w-1 h-1 rounded-full bg-white/20" />
+                    <div className="w-1 h-1 rounded-full bg-black/20" />
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3 h-3" />
                       <span className="text-xs" data-testid="text-blog-readtime">{article.readTime}</span>
@@ -472,18 +472,18 @@ function InsightsSection() {
               </div>
 
               <div className="lg:col-span-8">
-                <div className="p-8 md:p-10 lg:p-12 lg:pl-16 rounded-b-2xl lg:rounded-r-2xl lg:rounded-bl-none border border-white/[0.06] border-t-0 lg:border-t lg:border-l-0 bg-white/[0.01] h-full flex flex-col justify-between">
+                <div className="p-8 md:p-10 lg:p-12 lg:pl-16 rounded-b-2xl lg:rounded-r-2xl lg:rounded-bl-none border border-black/[0.06] border-t-0 lg:border-t lg:border-l-0 bg-black/[0.01] h-full flex flex-col justify-between">
                   <div>
-                    <p className="text-sm md:text-base text-white/55 leading-[1.8] mb-8" data-testid="text-blog-excerpt">
+                    <p className="text-sm md:text-base text-black/55 leading-[1.8] mb-8" data-testid="text-blog-excerpt">
                       {article.excerpt}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-6 border-t border-white/[0.06]">
+                  <div className="flex items-center justify-between pt-6 border-t border-black/[0.06]">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                         <span className="text-[10px] font-semibold text-primary">LZ</span>
                       </div>
-                      <span className="text-xs text-white/50 font-medium" data-testid="text-blog-author">{article.author}</span>
+                      <span className="text-xs text-black/50 font-medium" data-testid="text-blog-author">{article.author}</span>
                     </div>
                     <a
                       href="#"
@@ -509,7 +509,7 @@ function ClosingSection() {
     <section className="py-24 md:py-32 lg:py-40 relative" data-testid="section-closing">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         <FadeInSection>
-          <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.02] p-10 md:p-16 lg:p-20">
+          <div className="relative rounded-2xl border border-black/[0.06] bg-black/[0.02] p-10 md:p-16 lg:p-20">
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
             <div className="max-w-4xl mx-auto text-center">
               <div className="inline-flex items-center gap-3 mb-10">
@@ -517,13 +517,13 @@ function ClosingSection() {
                 <div className="w-2 h-2 rounded-full bg-primary" />
                 <div className="h-[1px] w-10 bg-primary/40" />
               </div>
-              <p className="text-2xl md:text-3xl lg:text-[2.75rem] font-light leading-[1.25] text-white mb-8" data-testid="text-closing-primary">
+              <p className="text-2xl md:text-3xl lg:text-[2.75rem] font-light leading-[1.25] text-black mb-8" data-testid="text-closing-primary">
                 Layer Zero operates where markets, regulation, and institutions meet.
               </p>
-              <p className="text-base md:text-lg text-white/55 leading-relaxed max-w-3xl mx-auto mb-12" data-testid="text-closing-secondary">
+              <p className="text-base md:text-lg text-black/55 leading-relaxed max-w-3xl mx-auto mb-12" data-testid="text-closing-secondary">
                 Our role is not to promote technology for its own sake, but to ensure that innovation in Pakistan develops within frameworks that are credible, governable, and aligned with long-term economic and public interest.
               </p>
-              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-white text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-contact-closing">
+              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-black text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-contact-closing">
                 Start a conversation
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
@@ -539,29 +539,29 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-16 md:py-20 border-t border-white/[0.06]" data-testid="section-footer">
+    <footer className="py-16 md:py-20 border-t border-black/[0.06]" data-testid="section-footer">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-              <span className="text-sm font-medium text-white tracking-wide" data-testid="text-footer-logo">
+              <span className="text-sm font-medium text-black tracking-wide" data-testid="text-footer-logo">
                 Layer Zero
               </span>
             </div>
-            <span className="text-xs text-white/40" data-testid="text-copyright">
+            <span className="text-xs text-black/40" data-testid="text-copyright">
               © {currentYear} Layer Zero. All rights reserved.
             </span>
           </div>
           <div>
-            <span className="text-xs uppercase tracking-[0.2em] text-white/40 block mb-3 font-medium">Address</span>
-            <p className="text-sm text-white/65 leading-relaxed" data-testid="text-address">
+            <span className="text-xs uppercase tracking-[0.2em] text-black/40 block mb-3 font-medium">Address</span>
+            <p className="text-sm text-black/65 leading-relaxed" data-testid="text-address">
               35, Defence Raya Commercial,<br />
               DHA Phase 6, Lahore
             </p>
           </div>
           <div>
-            <span className="text-xs uppercase tracking-[0.2em] text-white/40 block mb-3 font-medium">Contact</span>
+            <span className="text-xs uppercase tracking-[0.2em] text-black/40 block mb-3 font-medium">Contact</span>
             <a
               href="mailto:contact@layer-zero.xyz"
               className="text-sm text-primary hover:brightness-125 focus-visible:outline-none focus-visible:underline transition-all duration-300"
