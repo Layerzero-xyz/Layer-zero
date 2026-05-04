@@ -53,7 +53,7 @@ function Header() {
             <a href="#why" className="text-[13px] tracking-wide text-black/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-why">Why We Exist</a>
             <a href="#who" className="text-[13px] tracking-wide text-black/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-who">Who We Work With</a>
             <a href="#what" className="text-[13px] tracking-wide text-black/50 hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:underline transition-colors duration-300" data-testid="link-what">What We Do</a>
-            <a href="mailto:contact@layer-zero.xyz" className="text-[13px] tracking-wide px-5 py-2 rounded-full border border-primary/40 text-primary hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 transition-all duration-300" data-testid="link-contact-nav">Contact</a>
+            <a href="mailto:info@layer-zero.xyz" className="text-[13px] tracking-wide px-5 py-2 rounded-full border border-primary/40 text-primary hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 transition-all duration-300" data-testid="link-contact-nav">Contact</a>
           </nav>
           <button
             className="md:hidden p-2 text-black/60 hover:text-black focus-visible:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg transition-colors"
@@ -78,7 +78,7 @@ function Header() {
               <a href="#why" onClick={() => setMobileOpen(false)} className="text-sm text-black/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-why-mobile">Why We Exist</a>
               <a href="#who" onClick={() => setMobileOpen(false)} className="text-sm text-black/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-who-mobile">Who We Work With</a>
               <a href="#what" onClick={() => setMobileOpen(false)} className="text-sm text-black/70 hover:text-primary focus-visible:text-primary focus-visible:outline-none transition-colors" data-testid="link-what-mobile">What We Do</a>
-              <a href="mailto:contact@layer-zero.xyz" className="text-sm text-primary hover:brightness-110 focus-visible:outline-none focus-visible:underline transition-colors" data-testid="link-contact-mobile">Contact</a>
+              <a href="mailto:info@layer-zero.xyz" className="text-sm text-primary hover:brightness-110 focus-visible:outline-none focus-visible:underline transition-colors" data-testid="link-contact-mobile">Contact</a>
             </div>
           </motion.div>
         )}
@@ -118,7 +118,7 @@ function Hero() {
               </p>
             </div>
             <div className="mt-10 flex items-center gap-6">
-              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-black text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-get-in-touch">
+              <a href="mailto:info@layer-zero.xyz" className="group inline-flex items-center gap-3 px-7 py-3.5 bg-primary text-black text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-get-in-touch">
                 Get in touch
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
@@ -529,7 +529,7 @@ function ClosingSection() {
               <p className="text-base md:text-lg text-black/55 leading-relaxed max-w-3xl mx-auto mb-12" data-testid="text-closing-secondary">
                 Our role is not to promote technology for its own sake, but to ensure that innovation in Pakistan develops within frameworks that are credible, governable, and aligned with long-term economic and public interest.
               </p>
-              <a href="mailto:contact@layer-zero.xyz" className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-black text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-contact-closing">
+              <a href="mailto:info@layer-zero.xyz" className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-black text-sm font-medium rounded-full hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300" data-testid="button-contact-closing">
                 Start a conversation
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
@@ -569,11 +569,11 @@ function Footer() {
           <div>
             <span className="text-xs uppercase tracking-[0.2em] text-black/40 block mb-3 font-medium">Contact</span>
             <a
-              href="mailto:contact@layer-zero.xyz"
+              href="mailto:info@layer-zero.xyz"
               className="text-sm text-primary hover:brightness-125 focus-visible:outline-none focus-visible:underline transition-all duration-300"
               data-testid="link-email"
             >
-              contact@layer-zero.xyz
+              info@layer-zero.xyz
             </a>
           </div>
         </div>
