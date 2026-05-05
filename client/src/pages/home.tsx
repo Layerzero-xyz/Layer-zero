@@ -428,7 +428,7 @@ function InsightsSection() {
     {
       category: "Briefing",
       title: "Pakistan Virtual Assets Regulatory Briefing",
-      date: "April 2026",
+      date: "16th April 2026",
       readTime: "12 min read",
       excerpt: "A structured briefing on Pakistan's virtual asset regulatory framework, with a timeline, key milestones, and practical implications for market entry teams.",
       author: "Layer Zero",
