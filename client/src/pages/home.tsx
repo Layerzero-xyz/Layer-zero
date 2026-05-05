@@ -514,6 +514,12 @@ function InsightsSection() {
             </FadeInSection>
           ))}
         </div>
+        <div className="mt-10 text-center">
+          <a href="/blogs" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/10 text-sm font-medium text-black hover:border-primary hover:text-primary transition-colors" data-testid="button-view-all-blogs">
+            View all blogs
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </section>
   );
