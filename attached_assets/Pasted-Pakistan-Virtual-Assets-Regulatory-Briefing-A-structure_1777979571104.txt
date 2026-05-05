@@ -1,0 +1,143 @@
+Pakistan Virtual Assets
+Regulatory Briefing
+
+A structured briefing on Pakistan's virtual asset regulatory framework from July 2025 to April 2026, prepared for compliance teams, legal counsel, and market entry leads at virtual asset service providers.
+
+
+April 2026
+Prepared by Layer Zero
+info@layer-zero.xyz   |   layer-zero.xyz
+ 
+01
+
+Why This Briefing Exists
+Pakistan has undergone a significant regulatory shift in its approach to virtual assets. Between February 2025 and April 2026, the country moved from a position where its Finance Ministry stated crypto would "never be legalized" to a jurisdiction with permanent virtual asset legislation, an active regulator, a functioning sandbox, and a central bank circular permitting banks to serve licensed crypto firms.
+That shift happened fast. The implications of this shift are still being understood by international compliance and legal teams.
+This briefing exists to close that gap. It is not a promotional document. It is a structured account of what happened, in sequence, with a clear read on what each development means for virtual asset service providers considering or actively pursuing Pakistan market entry.
+
+Pakistan ranks third globally in crypto adoption. Annual digital asset trading volumes linked to the country exceed $300 billion. A large portion of this activity has historically taken place through informal channels. The regulatory framework now exists to change that.
+
+02
+
+Pakistan Crypto Council Established
+February 2025
+The Pakistan Crypto Council was officially announced by the Finance Ministry in late February 2025 and formally launched on 14 March 2025. It operates under the Ministry of Finance with input from the State Bank of Pakistan, SECP, and other federal agencies.
+Finance Minister Muhammad Aurangzeb was appointed head of the council, with Bilal Bin Saqib serving as CEO. On 7 April 2025, Binance co-founder Changpeng Zhao was appointed strategic adviser. On 26 May 2025, Bilal Bin Saqib was appointed Special Assistant to the Prime Minister on Blockchain and Cryptocurrency, with the rank of Minister of State.
+What this meant for the market
+The PCC represented the first time Pakistan had a coordinated, multi-agency body with a mandate to develop policy and regulation for digital assets. It signaled political will at the highest level. Previous regulatory activity had been fragmented across SBP, SECP, and FIA with no unified direction.
+
+03
+
+PVARA Established by Ordinance
+July 8, 2025
+On July 8, 2025, President Asif Ali Zardari promulgated the Pakistan Virtual Assets Ordinance 2025, creating the Pakistan Virtual Assets Regulatory Authority as an autonomous federal regulator for the virtual asset sector.
+Structure of the authority
+PVARA is governed by an 11-member board comprising the SBP Governor, SECP Chairman, FBR, FIA Director General, Digital Pakistan Authority, key federal secretaries from Finance, Law, and IT, and two independent directors. This structure ensures coordination across key regulatory and enforcement bodies including SBP, SECP, FBR, and FIA.
+Scope and definitions
+The Ordinance defines virtual assets as digital representations of value that can be traded, transferred, or used for payment or investment. Virtual assets are explicitly not legal tender. All VASPs, including exchanges, custodians, wallet providers, token issuers, and investment platforms, are required to obtain a PVARA license.
+Critical provisions requiring attention
+•	Sharia compliance: All VASP services must comply with Islamic finance principles, overseen by a formal Sharia Advisory Committee. Interest-bearing products, yield instruments, and speculative structures require substantive redesign.
+•	Jurisdictional prerequisite: PVARA requires applicants to already hold recognition from a major regulatory jurisdiction. The US, EU, and Singapore are cited as reference markets.
+•	Criminal penalties: Unlicensed operation carries fines of up to PKR 50 million and imprisonment of up to five years. Promotion of unauthorized digital assets carries fines up to PKR 25 million and prison terms up to three years.
+
+As a presidential ordinance, the legislation was initially valid for 120 days. It was subsequently extended by the Senate and ultimately converted into permanent statute through the Virtual Assets Act 2026 in March 2026.
+
+04
+
+First NOCs Issued to Binance and HTX
+December 12, 2025
+On December 12, 2025, PVARA issued No Objection Certificates to Binance and HTX following a formal review of their governance structures, compliance frameworks, and risk management controls. Separately, the Finance Ministry announced an MoU with Binance to explore the tokenization of up to $2 billion in sovereign assets.
+What an NOC permits
+–	Registration on the Financial Monitoring Unit's goAML anti-money laundering system
+–	Incorporation of a regulated local subsidiary through SECP
+–	Submission of a full VASP license application once detailed licensing regulations are finalized
+What an NOC does not permit
+–	Offering services to Pakistani users
+–	Processing transactions through local banking rails
+–	Any form of commercial operations
+PVARA has been explicit on the distinction. The NOC phase is a compliance filter, not a market entry confirmation. Chairman Bilal Bin Saqib stated that compliance strength will be the determining factor for which exchanges advance toward full licensing.
+Marketing Activities Directive
+PVARA issued a directive requiring all virtual asset promotional and marketing activities targeting Pakistan to obtain prior NOC from PVARA during the transition period. This applies to geo-targeted advertising, local social media campaigns, and any Pakistan-facing marketing. Any such activity without prior clearance is considered non-compliant.
+
+
+
+
+
+
+
+05
+
+Virtual Assets Act 2026 Passed
+March 6, 2026
+Pakistan's parliament passed the Virtual Assets Act 2026 on March 6, clearing both the Senate and the National Assembly before being signed into law by President Asif Ali Zardari. PVARA transitioned from a temporary ordinance-based body into a permanent statutory regulator with full enforcement powers.
+What the Act changes
+PVARA now has statutory authority to issue, suspend, and revoke licenses for all VASPs operating in or targeting Pakistan. The authority can acquire property, enter contracts, levy fees, impose administrative sanctions, and maintain a dedicated regulatory fund. It is formally mandated to enforce AML and CFT compliance in coordination with SBP, SECP, and the FMU.
+The Sharia Advisory Committee
+The Act formally constitutes a Sharia Advisory Committee with oversight over VASP product compliance. Exchanges must demonstrate that their Pakistan-facing products meet Islamic finance standards. Engaging with Sharia compliance at the product design stage, rather than the license application stage, is essential.
+Enforcement posture
+The criminal penalty provisions apply from the date of Gazette publication. The legal gray zone that previously allowed unlicensed platforms to operate without clear legal consequence is now closed by statute.
+
+06
+
+PVARA Regulatory Sandbox Launched
+April 2026
+PVARA opened applications for its regulatory sandbox in April 2026, providing a structured testing environment for firms to operate with real users under defined limits and regulatory supervision before committing to the full compliance burden of a VASP license.
+Phase one focus
+The first phase centers on asset-referenced token issuance, specifically digital tokens backed by real-world assets such as commodities, real estate, currencies, or financial instruments. These must be fully backed at all times and cannot derive value from other virtual assets.
+Also in scope
+–	Tokenization of physical and financial assets
+–	Stablecoin infrastructure and fiat-referenced token issuance
+–	Remittance and cross-border payment rails
+–	On- and off-ramp infrastructure
+Eligibility criteria
+The sandbox is open to blockchain startups, fintech companies, financial institutions, technology providers, and international digital asset firms. Applicants must demonstrate operational readiness, governance and risk management strength, cybersecurity architecture, and KYC and AML compliance posture.
+
+Successful participants may progress toward full VASP licensing. The sandbox currently serves as one of the most accessible entry pathways into the regulated market.
+
+
+
+07
+
+SBP Circular No. 10 — Banking Ban Lifted
+April 14, 2026
+On April 14, 2026, the State Bank of Pakistan issued Circular No. 10, formally rescinding its 2018 directive that had barred banks and financial institutions from dealing with virtual currencies. The circular takes effect immediately.
+This is the most operationally significant development in Pakistan's crypto regulatory history. Without banking access, regulatory frameworks remain operationally limited. The SBP circular provides the financial plumbing that makes compliant commercial operation possible.
+What the circular permits
+–	SBP-regulated entities may open rupee bank accounts for PVARA-licensed VASPs
+–	Limited-purpose accounts available for NOC holders during licensing preparation
+–	Client Money Accounts for settling authorized VASP transactions
+Strict conditions attached
+–	Banks must obtain and verify a copy of the entity's valid PVARA license before onboarding
+–	Client Money Accounts are rupee-denominated and non-remunerative. No interest.
+–	Cash deposits and cash withdrawals are prohibited in CMAs
+–	VASP own funds and client funds must remain strictly segregated at all times
+–	Banks cannot invest in, trade, or hold virtual assets using their own funds or customer deposits
+Current operational status
+No exchange is yet fully licensed. Binance and HTX hold NOCs and are progressing through the preparatory phase. The publication of detailed PVARA licensing regulations remains the critical milestone to monitor.
+
+08
+
+What Firms Must Do Now
+The regulatory framework is in place. The operational gap is between framework and full licensing. Firms that use this period to prepare will be positioned to move quickly when PVARA issues its full licensing regulations.
+
+Situation	Immediate priority
+No NOC, assessing Pakistan entry	Review PVARA eligibility criteria. Confirm jurisdictional recognition prerequisite is met. Map Sharia compliance implications for your product suite.
+NOC application in progress	Ensure goAML registration and SECP local entity incorporation are underway. Review the marketing activities directive — any Pakistan-facing campaigns require prior PVARA NOC.
+NOC held, awaiting full licensing	Complete goAML registration. Incorporate local entity. Build out Sharia-compliant product variants. Ensure compliance architecture is ready for full application submission.
+Sandbox applicant	Prepare detailed proposal covering product, risk framework, testing plan, and licensing transition strategy. Confirm product falls within phase one scope.
+
+
+
+
+09
+
+About Layer Zero
+Layer Zero is a Pakistan-based advisory firm that supports the responsible entry, regulation, and development of emerging technology sectors. We work with market participants, regulators, and institutions to align innovation with regulatory clarity, ecosystem readiness, and long-term public value.
+We work with international and domestic virtual asset platforms seeking compliant and sustainable presence in Pakistan, with regulators and public sector bodies on communication strategy and stakeholder coordination, and with legal and professional firms building deeper capability in the sector.
+We also work closely on ecosystem development through industry engagement, partnerships, events, and capacity-building initiatives to support practical market growth.
+Our role is not to promote technology for its own sake. It is to ensure that innovation in Pakistan develops within frameworks that are credible, governable, and aligned with long-term economic and public interest.
+
+
+35, Defence Raya Commercial, DHA Phase 6, Lahore   |   info@layer-zero.xyz   |   layer-zero.xyz
+
+This briefing is provided for informational purposes only. It does not constitute legal advice. Recipients should seek independent legal and compliance counsel before making market entry decisions.
