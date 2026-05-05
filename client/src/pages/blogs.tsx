@@ -2,6 +2,14 @@ import { ArrowLeft, Clock, ArrowUpRight } from "lucide-react";
 
 const articles = [
   {
+    category: "Policy & Regulation",
+    title: "What VASPs Must Prepare Before Applying in Pakistan",
+    date: "23rd April 2026",
+    readTime: "8 min read",
+    excerpt: "Pakistan now expects VASPs to show governance, compliance, custody, and operational readiness before applying for authorization.",
+    href: "/blog/what-vasps-must-prepare-before-applying-in-pakistan-2026",
+  },
+  {
     category: "Briefing",
     title: "Pakistan Virtual Assets Regulatory Briefing",
     date: "16th April 2026",
