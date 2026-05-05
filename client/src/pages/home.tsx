@@ -426,6 +426,15 @@ function WhatWeDo() {
 function InsightsSection() {
   const articles = [
     {
+      category: "Briefing",
+      title: "Pakistan Virtual Assets Regulatory Briefing",
+      date: "April 2026",
+      readTime: "12 min read",
+      excerpt: "A structured briefing on Pakistan's virtual asset regulatory framework, with a timeline, key milestones, and practical implications for market entry teams.",
+      author: "Layer Zero",
+      href: "/briefing/pakistan-virtual-assets",
+    },
+    {
       category: "Policy & Regulation",
       title: "SBP Issues Circular No. 10: The Banking Ban Is Lifted. Here Is Exactly What That Means.",
       date: "15th April 2026",
