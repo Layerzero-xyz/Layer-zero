@@ -3,6 +3,14 @@ import { ArrowLeft, Clock, ArrowUpRight } from "lucide-react";
 const articles = [
   {
     category: "Policy & Regulation",
+    title: "PVARA Opens Pakistan's First Virtual Asset Licensing Framework for Public Consultation",
+    date: "15th June 2026",
+    readTime: "12 min read",
+    excerpt: "PVARA has released the draft Virtual Asset Services Regulations, 2026 with Activity-Specific Handbooks for public consultation. This is the clearest view yet of how VASPs will be licensed and regulated in Pakistan.",
+    href: "/blog/pvara-licensing-framework-consultation-2026",
+  },
+  {
+    category: "Policy & Regulation",
     title: "What VASPs Must Prepare Before Applying in Pakistan",
     date: "23rd April 2026",
     readTime: "8 min read",

@@ -1,0 +1,103 @@
+PVARA Opens Pakistan’s First Virtual Asset Licensing Framework for Public Consultation
+Pakistan has taken another major step in building its virtual asset regulatory framework.
+The Pakistan Virtual Assets Regulatory Authority (PVARA) has released the draft Pakistan Virtual Asset Services Regulations, 2026 along with the accompanying Activity-Specific Handbooks for public consultation.
+For the first time, the detailed rules that will govern how Virtual Asset Service Providers (VASPs) are licensed, supervised, and regulated in Pakistan are available for review.
+More importantly, PVARA is inviting feedback from industry participants, financial institutions, legal professionals, academics, technology companies, and the public before the regulations are finalized.
+Why This Matters
+Until now, Pakistan's virtual asset framework has been built in stages.
+The Pakistan Virtual Assets Act, 2026 established the legal foundation and created PVARA as the country's dedicated regulator for virtual assets.
+The next step was always going to be the detailed licensing rules.
+These draft regulations provide that missing piece.
+They explain how companies will apply for licenses, what standards they must meet, how they will be supervised, and what obligations they must continue to follow after obtaining approval.
+In simple terms:
+The Act created the framework. The Regulations explain how it will work in practice.
+What Is Included in the Draft Regulations?
+According to PVARA, the draft regulations and handbooks cover several key areas, including:
+Licensing Framework
+The regulations define:
+Categories of Virtual Asset Service Providers (VASPs)
+Licensing requirements
+Licence variations and amendments
+Licence suspension and revocation procedures
+This provides greater clarity for businesses looking to enter Pakistan's regulated market.
+Governance Requirements
+The framework includes standards for:
+Directors
+Controllers
+Shareholders
+Senior management
+The goal is to ensure that regulated firms are managed by qualified and responsible individuals.
+Consumer Protection
+The regulations introduce requirements related to:
+Client protection
+Market conduct
+Operational accountability
+These measures are designed to strengthen trust in the sector.
+Technology and Cybersecurity
+Licensed firms will be expected to maintain:
+Technology governance frameworks
+Cybersecurity controls
+Operational resilience measures
+Risk management systems
+This reflects the growing importance of technology risk in digital asset markets.
+AML and Compliance Standards
+The draft framework also includes requirements relating to:
+Anti-Money Laundering (AML)
+Counter Financing of Terrorism (CFT)
+Risk management
+Compliance monitoring
+These provisions support Pakistan's alignment with international regulatory standards.
+Client Asset Protection
+The regulations introduce requirements around:
+Safeguarding customer assets
+Asset segregation
+Custody controls
+These are among the most important protections in any regulated virtual asset market.
+Activity-Specific Handbooks
+One of the most significant parts of the consultation package is the publication of dedicated handbooks for different virtual asset activities.
+Rather than applying one set of rules to every business model, PVARA is proposing tailored requirements for different service categories.
+Examples include:
+Virtual Asset Exchanges
+Custody Providers
+Broker-Dealers
+Token Issuers
+Derivatives Services
+Mining Services
+This approach is commonly used in more mature regulatory environments and allows requirements to be matched to the risks of each activity.
+Why the Public Consultation Is Important
+The regulations released by PVARA are still drafts.
+They are not final and may change based on feedback received during the consultation process.
+PVARA has specifically invited comments from:
+Exchanges
+Custodians
+Financial institutions
+Legal professionals
+Compliance teams
+Technology companies
+Academics
+Industry participants
+Members of the public
+This consultation process allows stakeholders to identify practical issues, highlight implementation challenges, and suggest improvements before the framework becomes final.
+Strong regulatory frameworks are often built through consultation rather than being developed behind closed doors.
+What Happens Next?
+PVARA has outlined a three-step process:
+1. Review
+All comments submitted before the deadline will be reviewed.
+2. Feedback Statement
+PVARA will publish the key themes raised during consultation and explain any changes made to the draft framework.
+3. Final Regulations
+The final Virtual Asset Services Regulations will then be issued under the Virtual Assets Act, 2026.
+Once finalized, these regulations will form the operational framework for licensing and supervising virtual asset businesses in Pakistan.
+Why This Is a Significant Milestone
+The release of the draft regulations signals that Pakistan is moving from high-level policy discussions toward practical implementation.
+For businesses exploring Pakistan's digital asset market, this is one of the most important regulatory developments to date because it provides visibility into what future licensing and compliance requirements may look like.
+For regulators, industry participants, and investors, the consultation creates an opportunity to help shape the framework before it is finalized.
+The consultation remains open until:
+2 July 2026 — 4:00 PM PKT
+Stakeholders who may be affected by the future licensing regime should review the draft regulations and consider submitting feedback during the consultation period.
+Final Thoughts
+The publication of the draft Pakistan Virtual Asset Services Regulations, 2026 represents another major step in the evolution of Pakistan's virtual asset ecosystem.
+While the framework is still under consultation, it provides the clearest view yet of how virtual asset businesses may be licensed, supervised, and regulated in Pakistan.
+For companies considering market entry, legal and compliance professionals, financial institutions, and technology firms, now is the time to understand the proposed framework and participate in the consultation process before the rules are finalized.
+The consultation period is not just a regulatory formality. It is an opportunity for stakeholders to help shape the future of Pakistan's virtual asset market.
+

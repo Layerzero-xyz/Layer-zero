@@ -11,6 +11,7 @@ import BriefingPakistanVirtualAssets from "@/pages/briefing-pakistan-virtual-ass
 import Blogs from "@/pages/blogs";
 import BlogWhatIsLayerZero2026 from "@/pages/blog-what-is-layer-zero-2026";
 import BlogWhatVaspsMustPrepareBeforeApplyingInPakistan2026 from "@/pages/blog-what-vasps-must-prepare-before-applying-in-pakistan-2026";
+import BlogPvaraLicensingFrameworkConsultation2026 from "@/pages/blog-pvara-licensing-framework-consultation-2026";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/blog/pvara-opens-regulatory-sandbox-2026" component={BlogPvaraSandbox2026} />
       <Route path="/blog/what-is-layer-zero-building-pakistans-blockchain-and-digital-asset-ecosystem-2026" component={BlogWhatIsLayerZero2026} />
       <Route path="/blog/what-vasps-must-prepare-before-applying-in-pakistan-2026" component={BlogWhatVaspsMustPrepareBeforeApplyingInPakistan2026} />
+      <Route path="/blog/pvara-licensing-framework-consultation-2026" component={BlogPvaraLicensingFrameworkConsultation2026} />
       <Route path="/briefing/pakistan-virtual-assets" component={BriefingPakistanVirtualAssets} />
       <Route path="/blogs" component={Blogs} />
       <Route component={NotFound} />
